@@ -20,7 +20,6 @@ PIPELINE ecommerce_setup
 -- ===================== ZONE =====================
 
 CREATE ZONE IF NOT EXISTS ecom
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'ecom'
   COMMENT 'Omnichannel e-commerce project zone';

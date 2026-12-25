@@ -18,7 +18,6 @@ PIPELINE manufacturing_setup
 ;
 
 CREATE ZONE IF NOT EXISTS mfg
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'mfg'
   COMMENT 'Manufacturing IoT project zone: anomaly detection, OEE, equipment status';

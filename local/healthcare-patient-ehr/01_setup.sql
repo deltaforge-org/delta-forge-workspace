@@ -19,7 +19,7 @@ PIPELINE ehr_setup
 
 -- ===================== ZONES =====================
 
-CREATE ZONE IF NOT EXISTS ehr TYPE TEMP
+CREATE ZONE IF NOT EXISTS ehr
   COMMENT 'Healthcare EHR pipeline zone';
 
 -- ===================== SCHEMAS =====================

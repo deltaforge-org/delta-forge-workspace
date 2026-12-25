@@ -19,7 +19,7 @@ PIPELINE hr_setup
 
 -- ===================== ZONES =====================
 
-CREATE ZONE IF NOT EXISTS hr TYPE TEMP
+CREATE ZONE IF NOT EXISTS hr
   COMMENT 'HR workforce analytics pipeline zone';
 
 -- ===================== SCHEMAS =====================

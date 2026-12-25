@@ -20,7 +20,6 @@ PIPELINE tax_setup
 -- ===================== ZONES =====================
 
 CREATE ZONE IF NOT EXISTS tax
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'tax'
   COMMENT 'Government tax filing project zone';

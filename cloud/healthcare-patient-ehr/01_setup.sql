@@ -20,7 +20,6 @@ PIPELINE ehr_setup
 -- ===================== ZONES =====================
 
 CREATE ZONE IF NOT EXISTS ehr
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'ehr'
   COMMENT 'Healthcare EHR pipeline zone';

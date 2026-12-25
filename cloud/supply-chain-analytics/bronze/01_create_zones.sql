@@ -6,7 +6,6 @@
 -- =============================================================================
 
 CREATE ZONE IF NOT EXISTS sc
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'sc'
     COMMENT 'Supply chain analytics workspace project';

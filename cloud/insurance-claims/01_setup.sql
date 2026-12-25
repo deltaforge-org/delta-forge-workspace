@@ -20,7 +20,6 @@ PIPELINE ins_setup
 -- ===================== ZONE =====================
 
 CREATE ZONE IF NOT EXISTS ins
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'ins'
   COMMENT 'Property and casualty insurance project zone';

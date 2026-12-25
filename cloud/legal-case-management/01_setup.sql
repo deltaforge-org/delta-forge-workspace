@@ -18,7 +18,6 @@ PIPELINE legal_setup
 ;
 
 CREATE ZONE IF NOT EXISTS legal
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'legal'
   COMMENT 'Litigation analytics pipeline zone';

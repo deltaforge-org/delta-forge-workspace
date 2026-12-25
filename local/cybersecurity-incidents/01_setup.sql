@@ -19,7 +19,7 @@ PIPELINE cyber_setup
 
 -- ===================== ZONES =====================
 
-CREATE ZONE IF NOT EXISTS cyber TYPE TEMP
+CREATE ZONE IF NOT EXISTS cyber
   COMMENT 'Security Operations Center SIEM analytics zone';
 
 -- ===================== SCHEMAS =====================

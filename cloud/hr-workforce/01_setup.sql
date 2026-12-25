@@ -20,7 +20,6 @@ PIPELINE hr_setup
 -- ===================== ZONES =====================
 
 CREATE ZONE IF NOT EXISTS hr
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'hr'
   COMMENT 'HR workforce analytics pipeline zone';

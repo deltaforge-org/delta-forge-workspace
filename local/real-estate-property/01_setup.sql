@@ -17,7 +17,7 @@ PIPELINE realty_setup
   LIFECYCLE production
 ;
 
-CREATE ZONE IF NOT EXISTS realty TYPE TEMP
+CREATE ZONE IF NOT EXISTS realty
   COMMENT 'County assessor real estate project zone';
 
 -- ===================== SCHEMAS =====================

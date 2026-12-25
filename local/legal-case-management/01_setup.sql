@@ -17,7 +17,7 @@ PIPELINE legal_setup
   LIFECYCLE production
 ;
 
-CREATE ZONE IF NOT EXISTS legal TYPE TEMP
+CREATE ZONE IF NOT EXISTS legal
   COMMENT 'Litigation analytics pipeline zone';
 
 -- ===================== SCHEMAS =====================

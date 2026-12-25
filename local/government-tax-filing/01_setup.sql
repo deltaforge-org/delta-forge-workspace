@@ -19,7 +19,7 @@ PIPELINE tax_setup
 
 -- ===================== ZONES =====================
 
-CREATE ZONE IF NOT EXISTS tax TYPE TEMP
+CREATE ZONE IF NOT EXISTS tax
   COMMENT 'Government tax filing project zone';
 
 -- ===================== SCHEMAS =====================

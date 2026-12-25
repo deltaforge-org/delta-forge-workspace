@@ -17,7 +17,7 @@ PIPELINE manufacturing_setup
   LIFECYCLE production
 ;
 
-CREATE ZONE IF NOT EXISTS mfg TYPE TEMP
+CREATE ZONE IF NOT EXISTS mfg
   COMMENT 'Manufacturing IoT project zone: anomaly detection, OEE, equipment status';
 
 -- ===================== SCHEMAS =====================

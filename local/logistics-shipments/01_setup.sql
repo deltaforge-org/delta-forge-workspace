@@ -17,7 +17,7 @@ PIPELINE logistics_setup
   LIFECYCLE production
 ;
 
-CREATE ZONE IF NOT EXISTS logi TYPE TEMP
+CREATE ZONE IF NOT EXISTS logi
   COMMENT 'Global logistics shipment tracking zone';
 
 -- ===================== SCHEMAS =====================

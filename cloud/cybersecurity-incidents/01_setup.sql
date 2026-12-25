@@ -20,7 +20,6 @@ PIPELINE cyber_setup
 -- ===================== ZONES =====================
 
 CREATE ZONE IF NOT EXISTS cyber
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'cyber'
   COMMENT 'Security Operations Center SIEM analytics zone';

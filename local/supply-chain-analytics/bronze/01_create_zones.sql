@@ -5,7 +5,7 @@
 -- Safe to re-run: uses IF NOT EXISTS throughout.
 -- =============================================================================
 
-CREATE ZONE IF NOT EXISTS sc TYPE TEMP
+CREATE ZONE IF NOT EXISTS sc
     COMMENT 'Supply chain analytics workspace project';
 
 CREATE SCHEMA IF NOT EXISTS sc.bronze

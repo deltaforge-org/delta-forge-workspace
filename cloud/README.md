@@ -8,8 +8,8 @@ ephemeral local disk.
 
 ## Why a separate set exists
 
-The `local/` projects create their zones `TYPE TEMP` with **relative** table
-`LOCATION`s (e.g. `ehr/bronze/raw_admissions`). With no connection, a zone is local:
+The `local/` projects create their zones without a connection, and their tables with **relative**
+`LOCATION`s (e.g. `ehr/bronze/raw_admissions`). Without a connection a zone is local:
 its tables resolve under the node's local app-data directory. That is correct on a
 desktop / on-prem install, but on a cloud deployment the local disk is ephemeral and
 is not the lake, so the data would be lost on restart and is invisible to other nodes.
@@ -28,7 +28,6 @@ references a cloud-neutral connection name:
 
 ```sql
 CREATE ZONE IF NOT EXISTS ehr
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'ehr'
   COMMENT 'Healthcare EHR pipeline zone';

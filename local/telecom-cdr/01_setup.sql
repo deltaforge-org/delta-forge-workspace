@@ -17,7 +17,7 @@ PIPELINE telecom_setup
   LIFECYCLE production
 ;
 
-CREATE ZONE IF NOT EXISTS telco TYPE TEMP
+CREATE ZONE IF NOT EXISTS telco
   COMMENT 'Telecom CDR project zone: schema evolution, session reconstruction, churn scoring';
 
 -- ===================== SCHEMAS =====================

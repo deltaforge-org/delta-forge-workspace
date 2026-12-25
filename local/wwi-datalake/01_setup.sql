@@ -27,7 +27,6 @@ SELECT city_id FROM mssql_WideWorldImporters.application.cities LIMIT 1;
 -- Zone & Schemas
 
 CREATE ZONE IF NOT EXISTS wwi_lake
-    TYPE MANAGED
     COMMENT 'WideWorldImporters Delta Lake - medallion architecture';
 
 CREATE SCHEMA IF NOT EXISTS wwi_lake.bronze

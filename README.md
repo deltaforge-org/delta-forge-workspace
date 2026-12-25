@@ -10,7 +10,7 @@ The projects ship in two sibling folders, one per deployment target. The folder 
 is the environment, so a workspace scan (which reports every SQL file by its path)
 makes it obvious which set to import:
 
-- **`local/`** the on-prem / desktop set. Zones are `TYPE TEMP` with relative table
+- **`local/`** the on-prem / desktop set. Zones have no connection, and relative table
   locations that resolve under the node's local app-data storage. This is the
   verified, runs-as-is set for a local DeltaForge instance.
 - **`cloud/`** the SaaS / object-store set. Same projects, but each zone is bound to

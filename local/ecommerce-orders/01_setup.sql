@@ -19,7 +19,7 @@ PIPELINE ecommerce_setup
 
 -- ===================== ZONE =====================
 
-CREATE ZONE IF NOT EXISTS ecom TYPE TEMP
+CREATE ZONE IF NOT EXISTS ecom
   COMMENT 'Omnichannel e-commerce project zone';
 
 -- ===================== SCHEMAS =====================

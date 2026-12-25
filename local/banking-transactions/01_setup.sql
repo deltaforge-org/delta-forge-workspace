@@ -19,7 +19,7 @@ PIPELINE bank_setup
 
 -- ===================== ZONES =====================
 
-CREATE ZONE IF NOT EXISTS bank TYPE TEMP
+CREATE ZONE IF NOT EXISTS bank
   COMMENT 'Banking transactions pipeline zone';
 
 -- ===================== SCHEMAS =====================

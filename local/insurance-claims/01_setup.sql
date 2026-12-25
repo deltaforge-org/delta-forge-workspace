@@ -19,7 +19,7 @@ PIPELINE ins_setup
 
 -- ===================== ZONE =====================
 
-CREATE ZONE IF NOT EXISTS ins TYPE TEMP
+CREATE ZONE IF NOT EXISTS ins
   COMMENT 'Property and casualty insurance project zone';
 
 -- ===================== SCHEMAS =====================

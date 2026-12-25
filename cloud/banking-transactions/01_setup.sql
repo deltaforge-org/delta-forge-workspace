@@ -20,7 +20,6 @@ PIPELINE bank_setup
 -- ===================== ZONES =====================
 
 CREATE ZONE IF NOT EXISTS bank
-  TYPE EXTERNAL
   CONNECTION objectstore
   STORAGE_ROOT = 'bank'
   COMMENT 'Banking transactions pipeline zone';
