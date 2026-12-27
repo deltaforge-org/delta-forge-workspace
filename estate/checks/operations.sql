@@ -141,6 +141,69 @@ SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT
 UNION ALL
 SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
 
+-- nordhavet.silver.hired_items
+FLOW expected_hired_items
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.hired_items
+  COLUMNS (
+    day DATE,
+    item_no STRING,
+    description STRING,
+    supplier_no STRING,
+    location STRING,
+    day_rate DECIMAL(10,2),
+    changed_at TIMESTAMP,
+    is_gone BOOLEAN
+  )
+  WITH (FILE_PATTERN = 'hired_items.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT item_no, description, supplier_no, location, day_rate, changed_at, is_gone
+  FROM nordhavet.expected.hired_items
+  WHERE day = $day
+),
+has AS (
+  SELECT item_no, description, supplier_no, location, day_rate, changed_at, df_deleted_at IS NOT NULL AS is_gone
+  FROM nordhavet.silver.hired_items
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
+-- nordhavet.gold.hired_items_history
+FLOW expected_hired_items_history
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.hired_items_history
+  COLUMNS (
+    day DATE,
+    item_no STRING,
+    description STRING,
+    supplier_no STRING,
+    location STRING,
+    day_rate DECIMAL(10,2),
+    began_at TIMESTAMP,
+    ended_at TIMESTAMP,
+    is_current INT
+  )
+  WITH (FILE_PATTERN = 'hired_items_history.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT item_no, description, supplier_no, location, day_rate, began_at, ended_at, is_current
+  FROM nordhavet.expected.hired_items_history
+  WHERE day = $day
+),
+has AS (
+  SELECT item_no, description, supplier_no, location, day_rate, df_valid_from AS began_at, CASE WHEN year(df_valid_to) < 9999 THEN df_valid_to END AS ended_at, df_is_current AS is_current
+  FROM nordhavet.gold.hired_items_history
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
 -- nordhavet.bronze.production_volumes
 FLOW expected_production_volumes
   TYPE csv

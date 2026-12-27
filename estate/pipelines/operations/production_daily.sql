@@ -3,8 +3,9 @@
 --                 the newest numbers
 --
 -- Two versions that arrive together both have a row for the same well and day.
--- DATASET_COLUMN applies them one version at a time, the lowest first, so the
--- newest one stays whatever order the files came in.
+-- DATASET_COLUMN says which is the newer, and that one stays. A version that
+-- comes in a later run is passed over when it is older than the one the row is
+-- from.
 --
 -- version is in CHANGE_IGNORE: the row says which version last changed the
 -- numbers, not which one last repeated them.

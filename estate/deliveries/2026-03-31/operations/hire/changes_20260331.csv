@@ -1,0 +1,3 @@
+op,item_no,description,supplier_no,location,day_rate,changed_at
+U,H-102,Welding container,S-1002,Deck 1,980.00,2026-03-28T14:00:00Z
+U,H-103,Scaffold lift,S-1003,Deck 2,2400.00,2026-03-28T14:05:00Z

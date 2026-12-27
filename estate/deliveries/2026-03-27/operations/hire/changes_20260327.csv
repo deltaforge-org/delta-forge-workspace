@@ -1,0 +1,5 @@
+op,item_no,description,supplier_no,location,day_rate,changed_at
+I,H-101,Air compressor,S-1003,Quay 4,1850.00,2026-03-23T07:00:00Z
+I,H-102,Welding container,S-1002,Quay 4,980.00,2026-03-24T08:30:00Z
+I,H-103,Scaffold lift,S-1003,Deck 2,2400.00,2026-03-25T06:00:00Z
+U,H-101,Air compressor,S-1003,Deck 1,1850.00,2026-03-26T12:00:00Z

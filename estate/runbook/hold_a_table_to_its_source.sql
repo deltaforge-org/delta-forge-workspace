@@ -5,9 +5,9 @@
 -- are updated, and no other row is touched. "Full load" among the run options
 -- of a pipeline in the app does the same, for every flow in it.
 --
--- The versions of a month are applied one after the other, so a day that was
--- corrected goes to its first value and on to its last. The run counts those
--- updates too.
+-- The source has every version of a month. A row of an older version than the one
+-- the table's row is from is passed over, so a day that was corrected keeps its
+-- last numbers.
 
 FLOW fact_production
   TYPE table

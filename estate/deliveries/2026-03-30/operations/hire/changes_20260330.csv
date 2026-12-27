@@ -1,0 +1,4 @@
+op,item_no,description,supplier_no,location,day_rate,changed_at
+D,H-103,,,,,2026-03-30T09:00:00Z
+U,H-102,Welding container,S-1002,Deck 3,980.00,2026-03-30T10:15:00Z
+I,H-104,Cable reel,S-1005,Quay 4,320.00,2026-03-30T12:00:00Z

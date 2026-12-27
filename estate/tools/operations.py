@@ -1,5 +1,6 @@
 """What the platform Isbre A sends: sensor readings, alarms, the equipment
-register, work orders, production volumes and vibration of its pumps."""
+register, work orders, changes of what is hired, production volumes and vibration
+of its pumps."""
 
 import datetime as dt
 import io
@@ -284,6 +285,41 @@ def work_orders():
 
 
 # --------------------------------------------------------------------------
+# Hired equipment: CSV, only what changed, and when it did
+# --------------------------------------------------------------------------
+
+
+def hire():
+    def changes(day, *rows):
+        lines = ["op,item_no,description,supplier_no,location,day_rate,changed_at", *rows]
+        put(day, f"operations/hire/changes_{day:%Y%m%d}.csv", "\n".join(lines) + "\n")
+
+    changes(
+        FRIDAY,
+        "I,H-101,Air compressor,S-1003,Quay 4,1850.00,2026-03-23T07:00:00Z",
+        "I,H-102,Welding container,S-1002,Quay 4,980.00,2026-03-24T08:30:00Z",
+        "I,H-103,Scaffold lift,S-1003,Deck 2,2400.00,2026-03-25T06:00:00Z",
+        "U,H-101,Air compressor,S-1003,Deck 1,1850.00,2026-03-26T12:00:00Z",
+    )
+    # Monday: the lift goes back to its owner. A delete says which item, and when.
+    changes(
+        MONDAY,
+        "D,H-103,,,,,2026-03-30T09:00:00Z",
+        "U,H-102,Welding container,S-1002,Deck 3,980.00,2026-03-30T10:15:00Z",
+        "I,H-104,Cable reel,S-1005,Quay 4,320.00,2026-03-30T12:00:00Z",
+    )
+    # Tuesday: the scanner on the platform had no network since Saturday, and
+    # sends now what it read then.
+    changes(
+        TUESDAY,
+        "U,H-102,Welding container,S-1002,Deck 1,980.00,2026-03-28T14:00:00Z",
+        "U,H-103,Scaffold lift,S-1003,Deck 2,2400.00,2026-03-28T14:05:00Z",
+    )
+    # Wednesday: the lift is hired once more.
+    changes(WEDNESDAY, "I,H-103,Scaffold lift,S-1003,Quay 4,2400.00,2026-04-01T07:00:00Z")
+
+
+# --------------------------------------------------------------------------
 # Production volumes: ORC, the month so far, in versions
 # --------------------------------------------------------------------------
 
@@ -384,5 +420,6 @@ def write():
     alarms()
     equipment()
     work_orders()
+    hire()
     volumes()
     vibration()

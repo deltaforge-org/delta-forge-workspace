@@ -1,5 +1,6 @@
 """What the tables of operations must hold, worked out from the platform's files."""
 
+import csv
 import datetime as dt
 import io
 import json
@@ -176,6 +177,61 @@ def work_orders(day):
 
 
 # --------------------------------------------------------------------------
+# Hired equipment
+# --------------------------------------------------------------------------
+
+
+def hire_changes(day):
+    """Every change that has come up to a day, in the order they happened."""
+    changes = []
+    for contents in versions(day, "operations/hire", r"\.csv$").values():
+        for line in csv.DictReader(io.StringIO(contents[-1].decode("utf-8"))):
+            changes.append(line | {"changed_at": moment(line["changed_at"])})
+    return sorted(changes, key=lambda change: change["changed_at"])
+
+
+def hired_as(change):
+    """What a change says of its item."""
+    return {
+        "description": change["description"],
+        "supplier_no": change["supplier_no"],
+        "location": change["location"],
+        "day_rate": money(change["day_rate"]),
+    }
+
+
+def hired_items(day):
+    """Each item as its last change left it. One that went back is marked and
+    keeps what was known of it."""
+    kept = {}
+    for change in hire_changes(day):
+        number, at = change["item_no"], said(change["changed_at"])
+        if change["op"] == "D":
+            kept[number].update(changed_at=at, is_gone=True)
+        else:
+            kept[number] = {"item_no": number, **hired_as(change), "changed_at": at, "is_gone": False}
+    return list(kept.values())
+
+
+def hired_items_history(day):
+    """A row for as long as nothing changed of an item, with the time it began
+    and the time it ended, none for the row that still holds."""
+    kept, current = [], {}
+    for change in hire_changes(day):
+        number, at = change["item_no"], said(change["changed_at"])
+        known = current.get(number)
+        now = None if change["op"] == "D" else hired_as(change)
+        if known and now and all(known[name] == value for name, value in now.items()):
+            continue
+        if known:
+            current.pop(number).update(ended_at=at, is_current=0)
+        if now:
+            current[number] = {"item_no": number, **now, "began_at": at, "ended_at": None, "is_current": 1}
+            kept.append(current[number])
+    return kept
+
+
+# --------------------------------------------------------------------------
 # Production
 # --------------------------------------------------------------------------
 
@@ -308,10 +364,14 @@ TYPES = {
     "cleared_at": "TIMESTAMP",
     "hour_start": "TIMESTAMP",
     "happened_at": "TIMESTAMP",
+    "changed_at": "TIMESTAMP",
+    "began_at": "TIMESTAMP",
+    "ended_at": "TIMESTAMP",
     "value": "DOUBLE",
     "reading": "DECIMAL(10,2)",
     "alarm_limit": "DECIMAL(10,2)",
     "hours": "DECIMAL(8,2)",
+    "day_rate": "DECIMAL(10,2)",
     "oil_sm3": "DECIMAL(12,2)",
     "gas_sm3": "DECIMAL(14,2)",
     "water_sm3": "DECIMAL(12,2)",
@@ -327,6 +387,17 @@ TABLES = [
     ("nordhavet.bronze.alarms", alarms, "", {"concat_key": "df_concat_key"}, ["shift"]),
     ("nordhavet.gold.dim_equipment", equipment, "", {}),
     ("nordhavet.silver.work_orders", work_orders, "", {"is_gone": "df_deleted_at IS NOT NULL"}),
+    ("nordhavet.silver.hired_items", hired_items, "", {"is_gone": "df_deleted_at IS NOT NULL"}),
+    (
+        "nordhavet.gold.hired_items_history",
+        hired_items_history,
+        "",
+        {
+            "began_at": "df_valid_from",
+            "ended_at": "CASE WHEN year(df_valid_to) < 9999 THEN df_valid_to END",
+            "is_current": "df_is_current",
+        },
+    ),
     ("nordhavet.bronze.production_volumes", production_volumes, "", {}),
     ("nordhavet.gold.fact_production", fact_production, "", {}),
     ("nordhavet.silver.vibration_hourly", vibration_hourly, "", {}),
