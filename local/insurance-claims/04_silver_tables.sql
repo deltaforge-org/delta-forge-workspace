@@ -37,7 +37,7 @@ CREATE DELTA TABLE IF NOT EXISTS ins.silver.claims_enriched (
   incident_date       DATE        NOT NULL,
   reported_date       DATE        NOT NULL,
   claim_amount        DECIMAL(12,2) NOT NULL CHECK (claim_amount > 0),
-  approved_amount     DECIMAL(12,2) CHECK (approved_amount >= 0),
+  approved_amount     DECIMAL(12,2) CHECK (approved_amount IS NULL OR approved_amount >= 0),
   status              STRING      NOT NULL,
   settlement_date     DATE,
   days_to_settle      INT,

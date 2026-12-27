@@ -9,7 +9,7 @@ corrected later, one that is cut short, a price that does not match its order.
 The same script always writes the same bytes, so the files are kept in the
 repository and a change of one is seen in Git.
 
-    pip install pyarrow fastavro
+    pip install pyarrow fastavro numpy dliswriter segyio resfo pyshp
     python make_deliveries.py
 """
 
@@ -23,8 +23,10 @@ import zipfile
 from decimal import Decimal
 from xml.sax.saxutils import escape
 
+import drilling
 import operations
 import people
+import subsurface
 import wells
 from common import DAYS, DELIVERIES, FRIDAY, MONDAY, TUESDAY, WEDNESDAY, put, working_days
 
@@ -526,6 +528,8 @@ def main():
     operations.write()
     people.write()
     wells.write()
+    drilling.write()
+    subsurface.write()
 
 
 if __name__ == "__main__":

@@ -167,3 +167,125 @@ has AS (
 SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
 UNION ALL
 SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
+-- nordhavet.bronze.recording_tools
+FLOW expected_recording_tools
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.recording_tools
+  COLUMNS (
+    day DATE,
+    wellbore STRING,
+    run STRING,
+    equipment STRING,
+    serial_number STRING
+  )
+  WITH (FILE_PATTERN = 'recording_tools.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT wellbore, run, equipment, serial_number
+  FROM nordhavet.expected.recording_tools
+  WHERE day = $day
+),
+has AS (
+  SELECT wellbore, run, object_name AS equipment, serial_number
+  FROM nordhavet.bronze.recording_tools
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
+-- nordhavet.gold.log_check
+FLOW expected_log_check
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.log_check
+  COLUMNS (
+    day DATE,
+    wellbore STRING,
+    run STRING,
+    file_name STRING,
+    curve STRING,
+    depths INT,
+    depths_off INT,
+    largest_difference DECIMAL(9,3),
+    first_off_m DECIMAL(9,2),
+    last_off_m DECIMAL(9,2)
+  )
+  WITH (FILE_PATTERN = 'log_check.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT wellbore, run, file_name, curve, depths, depths_off, largest_difference, first_off_m, last_off_m
+  FROM nordhavet.expected.log_check
+  WHERE day = $day
+),
+has AS (
+  SELECT wellbore, run, file_name, curve, depths, depths_off, largest_difference, first_off_m, last_off_m
+  FROM nordhavet.gold.log_check
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
+-- nordhavet.gold.stuck_tools
+FLOW expected_stuck_tools
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.stuck_tools
+  COLUMNS (
+    day DATE,
+    wellbore STRING,
+    run STRING,
+    from_m DECIMAL(9,2),
+    to_m DECIMAL(9,2),
+    highest_pull_kn DECIMAL(9,2)
+  )
+  WITH (FILE_PATTERN = 'stuck_tools.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT wellbore, run, from_m, to_m, highest_pull_kn
+  FROM nordhavet.expected.stuck_tools
+  WHERE day = $day
+),
+has AS (
+  SELECT wellbore, run, from_m, to_m, highest_pull_kn
+  FROM nordhavet.gold.stuck_tools
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
+-- nordhavet.gold.net_sand
+FLOW expected_net_sand
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.net_sand
+  COLUMNS (
+    day DATE,
+    field STRING,
+    wellbore STRING,
+    run STRING,
+    file_name STRING,
+    gross_m DECIMAL(9,2),
+    net_m DECIMAL(9,2),
+    net_to_gross DECIMAL(6,4),
+    porosity DECIMAL(6,4)
+  )
+  WITH (FILE_PATTERN = 'net_sand.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT field, wellbore, run, file_name, gross_m, net_m, net_to_gross, porosity
+  FROM nordhavet.expected.net_sand
+  WHERE day = $day
+),
+has AS (
+  SELECT field, wellbore, run, file_name, gross_m, net_m, net_to_gross, porosity
+  FROM nordhavet.gold.net_sand
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;

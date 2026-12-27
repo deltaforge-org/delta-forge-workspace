@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Work out what the tables of the estate must hold, without DeltaForge.
 
-It reads the files in ../deliveries, day by day, with Python alone, and applies
-the rules the pipelines describe. For every table it checks it writes
+It reads the files in ../deliveries, day by day, with Python and the libraries
+of the formats, and applies the rules the pipelines describe. For every table it checks it writes
 
     ../expected/<table>.csv    each row the table must have, on each day
     ../checks/<subject>.sql    the pipeline that holds the table to them
@@ -26,6 +26,7 @@ from decimal import Decimal
 import expected_deliver as deliver
 import expected_operations as operations
 import expected_people as people
+import expected_subsurface as subsurface
 import expected_wells as wells
 from reading import DAYS, ESTATE, money, versions
 
@@ -431,6 +432,7 @@ TYPES = {
     **operations.TYPES,
     **people.TYPES,
     **wells.TYPES,
+    **subsurface.TYPES,
 }
 
 
@@ -471,7 +473,8 @@ CHECKS = {
     ],
     "operations": operations.TABLES,
     "people": people.TABLES,
-    "wells": wells.TABLES,
+    **subsurface.TABLES,
+    "wells": wells.TABLES + subsurface.TABLES["wells"],
     "deliver": [
         (
             "nordhavet.qc.sent_payments",

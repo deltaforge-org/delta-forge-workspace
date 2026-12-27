@@ -6,9 +6,11 @@ Pipelines to read, run and take from.
 
 [estate/](estate/README.md) is the data platform of a company made up for it, from
 the files its partners deliver to the files it sends out. Every load is a `FLOW`:
-CSV, Excel, XML, JSON, Parquet, Avro, ORC, Protobuf, EDIFACT, HL7, FHIR, well logs,
-an API, tables, calculations and exports. It shows every type of flow and every
-setting a flow has, each where a real company would need it.
+CSV, Excel, XML, JSON, Parquet, Avro, ORC, Protobuf, EDIFACT, HL7, FHIR, an API,
+tables, calculations and exports. What comes from under the ground is there too: well
+logs, drilling surveys, seismic, depth maps, reservoir forecasts, licence maps and
+ground investigations. It shows every type of flow and every setting a flow has, each
+where a real company would need it.
 
 It comes with four days of deliveries, in which files arrive late, twice, cut short
 and with new columns, and with the rows every table must have at the end of each day.

@@ -1,0 +1,26 @@
+# What Nordhavet requires of a ground investigation, beside what the AGS4
+# standard does. Run by pipelines/ground/ground.sql, and on a desktop with:
+#   ssqc check landing/subsurface/ground --rules rules/ground.yaml
+pack: nordhavet_ground
+title: Ground investigations delivered to Nordhavet Energy
+formats: [ags4]
+
+parameters:
+  most_resistance:
+    default: 100
+    description: The highest cone resistance that is believed, in MPa
+
+rules:
+  - id: nordhavet_ground.cone.believable
+    title: The cone resistance is within what ground gives
+    description: Dense sand gives 40 MPa and a cone breaks before 100. A thousand is a number in kPa under a heading that says MPa
+    severity: error
+    category: business
+    dimension: accuracy
+    remediation: Write SCPT_RES in the unit the UNIT row of the group names, MPa
+    check:
+      kind: value_range
+      columns: [SCPT_RES]
+      min: 0
+      max: '${most_resistance}'
+      part: { group: SCPT }

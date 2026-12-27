@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<trajectorys xmlns="http://www.witsml.org/schemas/1series" version="1.4.1.1">
+  <trajectory uidWell="w-NH-24" uidWellbore="wb-NH-24" uid="t-NH-24-gyro">
+    <nameWell>NH-24</nameWell>
+    <nameWellbore>NH-24</nameWellbore>
+    <name>Final survey</name>
+    <dTimTrajStart>2026-04-01T06:00:00Z</dTimTrajStart>
+    <mdMn uom="m">0.00</mdMn>
+    <mdMx uom="m">1890.00</mdMx>
+    <serviceCompany>Fjell Directional</serviceCompany>
+    <aziRef>grid north</aziRef>
+    <trajectoryStation uid="NH-24-000">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">0.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-001">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">30.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-002">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">60.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-003">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">90.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-004">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">120.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-005">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">150.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-006">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">180.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-007">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">210.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-008">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">240.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-009">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">270.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-010">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">300.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-011">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">330.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-012">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">360.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-013">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">390.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-014">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">420.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-015">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">450.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-016">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">480.00</md>
+      <incl uom="dega">2.50</incl>
+      <azi uom="dega">242.92</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-017">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">510.00</md>
+      <incl uom="dega">5.22</incl>
+      <azi uom="dega">243.98</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-018">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">540.00</md>
+      <incl uom="dega">7.07</incl>
+      <azi uom="dega">243.18</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-019">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">570.00</md>
+      <incl uom="dega">9.80</incl>
+      <azi uom="dega">244.25</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-020">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">600.00</md>
+      <incl uom="dega">11.65</incl>
+      <azi uom="dega">243.45</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-021">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">630.00</md>
+      <incl uom="dega">14.37</incl>
+      <azi uom="dega">242.65</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-022">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">660.00</md>
+      <incl uom="dega">17.10</incl>
+      <azi uom="dega">243.72</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-023">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">690.00</md>
+      <incl uom="dega">18.94</incl>
+      <azi uom="dega">242.92</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-024">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">720.00</md>
+      <incl uom="dega">21.67</incl>
+      <azi uom="dega">243.98</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-025">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">750.00</md>
+      <incl uom="dega">23.52</incl>
+      <azi uom="dega">243.18</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-026">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">780.00</md>
+      <incl uom="dega">26.24</incl>
+      <azi uom="dega">244.25</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-027">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">810.00</md>
+      <incl uom="dega">28.97</incl>
+      <azi uom="dega">243.45</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-028">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">840.00</md>
+      <incl uom="dega">30.82</incl>
+      <azi uom="dega">242.65</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-029">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">870.00</md>
+      <incl uom="dega">33.54</incl>
+      <azi uom="dega">243.72</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-030">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">900.00</md>
+      <incl uom="dega">35.39</incl>
+      <azi uom="dega">242.92</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-031">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">930.00</md>
+      <incl uom="dega">38.12</incl>
+      <azi uom="dega">243.98</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-032">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">960.00</md>
+      <incl uom="dega">38.50</incl>
+      <azi uom="dega">243.28</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-033">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">990.00</md>
+      <incl uom="dega">38.01</incl>
+      <azi uom="dega">244.44</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-034">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1020.00</md>
+      <incl uom="dega">38.39</incl>
+      <azi uom="dega">243.73</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-035">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1050.00</md>
+      <incl uom="dega">37.89</incl>
+      <azi uom="dega">243.02</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-036">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1080.00</md>
+      <incl uom="dega">38.27</incl>
+      <azi uom="dega">244.18</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-037">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1110.00</md>
+      <incl uom="dega">38.66</incl>
+      <azi uom="dega">243.47</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-038">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1140.00</md>
+      <incl uom="dega">38.16</incl>
+      <azi uom="dega">244.63</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-039">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1170.00</md>
+      <incl uom="dega">38.54</incl>
+      <azi uom="dega">243.93</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-040">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1200.00</md>
+      <incl uom="dega">38.05</incl>
+      <azi uom="dega">245.09</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-041">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1230.00</md>
+      <incl uom="dega">38.43</incl>
+      <azi uom="dega">244.38</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-042">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1260.00</md>
+      <incl uom="dega">38.81</incl>
+      <azi uom="dega">243.67</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-043">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1290.00</md>
+      <incl uom="dega">38.32</incl>
+      <azi uom="dega">244.83</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-044">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1320.00</md>
+      <incl uom="dega">38.70</incl>
+      <azi uom="dega">244.12</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-045">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1350.00</md>
+      <incl uom="dega">38.20</incl>
+      <azi uom="dega">245.28</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-046">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1380.00</md>
+      <incl uom="dega">38.58</incl>
+      <azi uom="dega">244.58</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-047">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1410.00</md>
+      <incl uom="dega">38.96</incl>
+      <azi uom="dega">245.73</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-048">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1440.00</md>
+      <incl uom="dega">38.47</incl>
+      <azi uom="dega">245.03</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-049">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1470.00</md>
+      <incl uom="dega">38.85</incl>
+      <azi uom="dega">244.32</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-050">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1500.00</md>
+      <incl uom="dega">38.36</incl>
+      <azi uom="dega">245.48</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-051">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1530.00</md>
+      <incl uom="dega">38.74</incl>
+      <azi uom="dega">244.77</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-052">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1560.00</md>
+      <incl uom="dega">39.12</incl>
+      <azi uom="dega">245.93</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-053">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1590.00</md>
+      <incl uom="dega">38.63</incl>
+      <azi uom="dega">245.22</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-054">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1620.00</md>
+      <incl uom="dega">39.01</incl>
+      <azi uom="dega">246.38</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-055">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1650.00</md>
+      <incl uom="dega">38.51</incl>
+      <azi uom="dega">245.68</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-056">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1680.00</md>
+      <incl uom="dega">38.89</incl>
+      <azi uom="dega">244.97</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-057">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1710.00</md>
+      <incl uom="dega">39.27</incl>
+      <azi uom="dega">246.13</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-058">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1740.00</md>
+      <incl uom="dega">38.78</incl>
+      <azi uom="dega">245.42</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-059">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1770.00</md>
+      <incl uom="dega">39.16</incl>
+      <azi uom="dega">246.58</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-060">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1800.00</md>
+      <incl uom="dega">38.67</incl>
+      <azi uom="dega">245.87</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-061">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1830.00</md>
+      <incl uom="dega">39.05</incl>
+      <azi uom="dega">247.03</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-062">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1860.00</md>
+      <incl uom="dega">39.43</incl>
+      <azi uom="dega">246.33</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-063">
+      <typeTrajStation>gyro</typeTrajStation>
+      <md uom="m">1890.00</md>
+      <incl uom="dega">38.93</incl>
+      <azi uom="dega">245.62</azi>
+    </trajectoryStation>
+  </trajectory>
+</trajectorys>

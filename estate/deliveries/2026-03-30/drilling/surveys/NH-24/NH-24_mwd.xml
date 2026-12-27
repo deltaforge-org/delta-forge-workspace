@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<trajectorys xmlns="http://www.witsml.org/schemas/1series" version="1.4.1.1">
+  <trajectory uidWell="w-NH-24" uidWellbore="wb-NH-24" uid="t-NH-24-mwd">
+    <nameWell>NH-24</nameWell>
+    <nameWellbore>NH-24</nameWellbore>
+    <name>While drilling</name>
+    <dTimTrajStart>2026-03-27T06:00:00Z</dTimTrajStart>
+    <mdMn uom="m">0.00</mdMn>
+    <mdMx uom="m">1410.00</mdMx>
+    <serviceCompany>Fjell Directional</serviceCompany>
+    <aziRef>grid north</aziRef>
+    <trajectoryStation uid="NH-24-000">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">0.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-001">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">30.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-002">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">60.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-003">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">90.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-004">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">120.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-005">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">150.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-006">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">180.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-007">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">210.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-008">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">240.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-009">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">270.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-010">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">300.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-011">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">330.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-012">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">360.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-013">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">390.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-014">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">420.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-015">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">450.00</md>
+      <incl uom="dega">0.00</incl>
+      <azi uom="dega">0.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-016">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">480.00</md>
+      <incl uom="dega">2.38</incl>
+      <azi uom="dega">242.47</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-017">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">510.00</md>
+      <incl uom="dega">5.10</incl>
+      <azi uom="dega">243.53</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-018">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">540.00</md>
+      <incl uom="dega">6.95</incl>
+      <azi uom="dega">242.73</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-019">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">570.00</md>
+      <incl uom="dega">9.68</incl>
+      <azi uom="dega">243.80</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-020">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">600.00</md>
+      <incl uom="dega">11.53</incl>
+      <azi uom="dega">243.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-021">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">630.00</md>
+      <incl uom="dega">14.25</incl>
+      <azi uom="dega">242.20</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-022">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">660.00</md>
+      <incl uom="dega">16.98</incl>
+      <azi uom="dega">243.27</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-023">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">690.00</md>
+      <incl uom="dega">18.82</incl>
+      <azi uom="dega">242.47</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-024">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">720.00</md>
+      <incl uom="dega">21.55</incl>
+      <azi uom="dega">243.53</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-025">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">750.00</md>
+      <incl uom="dega">23.40</incl>
+      <azi uom="dega">242.73</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-026">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">780.00</md>
+      <incl uom="dega">26.12</incl>
+      <azi uom="dega">243.80</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-027">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">810.00</md>
+      <incl uom="dega">28.85</incl>
+      <azi uom="dega">243.00</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-028">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">840.00</md>
+      <incl uom="dega">30.70</incl>
+      <azi uom="dega">242.20</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-029">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">870.00</md>
+      <incl uom="dega">33.42</incl>
+      <azi uom="dega">243.27</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-030">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">900.00</md>
+      <incl uom="dega">35.27</incl>
+      <azi uom="dega">242.47</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-031">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">930.00</md>
+      <incl uom="dega">38.00</incl>
+      <azi uom="dega">243.53</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-032">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">960.00</md>
+      <incl uom="dega">38.38</incl>
+      <azi uom="dega">242.83</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-033">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">990.00</md>
+      <incl uom="dega">37.89</incl>
+      <azi uom="dega">291.40</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-034">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1020.00</md>
+      <incl uom="dega">38.27</incl>
+      <azi uom="dega">243.28</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-035">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1050.00</md>
+      <incl uom="dega">37.77</incl>
+      <azi uom="dega">242.57</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-036">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1080.00</md>
+      <incl uom="dega">38.15</incl>
+      <azi uom="dega">243.73</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-037">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1110.00</md>
+      <incl uom="dega">38.54</incl>
+      <azi uom="dega">243.02</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-038">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1140.00</md>
+      <incl uom="dega">38.04</incl>
+      <azi uom="dega">244.18</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-039">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1170.00</md>
+      <incl uom="dega">38.42</incl>
+      <azi uom="dega">243.48</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-040">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1200.00</md>
+      <incl uom="dega">37.93</incl>
+      <azi uom="dega">244.64</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-041">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1230.00</md>
+      <incl uom="dega">38.31</incl>
+      <azi uom="dega">243.93</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-042">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1260.00</md>
+      <incl uom="dega">38.69</incl>
+      <azi uom="dega">243.22</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-043">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1290.00</md>
+      <incl uom="dega">38.20</incl>
+      <azi uom="dega">244.38</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-044">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1320.00</md>
+      <incl uom="dega">38.58</incl>
+      <azi uom="dega">243.67</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-045">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1350.00</md>
+      <incl uom="dega">38.08</incl>
+      <azi uom="dega">244.83</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-046">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1380.00</md>
+      <incl uom="dega">38.46</incl>
+      <azi uom="dega">244.13</azi>
+    </trajectoryStation>
+    <trajectoryStation uid="NH-24-047">
+      <typeTrajStation>magnetic MWD</typeTrajStation>
+      <md uom="m">1410.00</md>
+      <incl uom="dega">38.84</incl>
+      <azi uom="dega">245.28</azi>
+    </trajectoryStation>
+  </trajectory>
+</trajectorys>

@@ -6,9 +6,11 @@ and the engine does the rest.
 
 Nordhavet Energy is made up. It runs an oil platform, and its data comes from
 where such a company's data comes from: an old ERP, suppliers, a warehouse,
-instruments, a maintenance system, the company doctor, a laboratory, a logging
-contractor and a central bank. The files behave as real ones do. They come late,
-come twice, are cut short, get a new column on a Tuesday.
+instruments, a maintenance system, the company doctor, a laboratory and a central
+bank. Those who look into the ground deliver as well: drillers, logging and seismic
+contractors, geologists, a reservoir simulator and the licensing authority. The
+files behave as real ones do. They come late, come twice, are cut short, get a new
+column on a Tuesday.
 
 You can read all of it without installing anything, and run all of it on your own
 computer.
@@ -23,7 +25,7 @@ code delta-forge-workspace/estate
 VS Code suggests the DeltaForge extension. It colours the SQL, explains a setting
 when you point at it, and completes what you type.
 
-Read these five first, in this order. Each begins with what comes in, what it
+Read these six first, in this order. Each begins with what comes in, what it
 makes, and what to look for day by day.
 
 1. [pipelines/purchasing/orders.sql](pipelines/purchasing/orders.sql): files into a table, with every column typed
@@ -31,6 +33,7 @@ makes, and what to look for day by day.
 3. [pipelines/purchasing/fact_purchases.sql](pipelines/purchasing/fact_purchases.sql): a fact table that takes only what changed
 4. [pipelines/purchasing/match_invoices.sql](pipelines/purchasing/match_invoices.sql): a calculation in a script of its own, kept up to date by key
 5. [pipelines/wells/well_logs.sql](pipelines/wells/well_logs.sql): files that are checked by rules before they are loaded
+6. [pipelines/drilling/well_paths.sql](pipelines/drilling/well_paths.sql): from a survey to where a well is in the ground, and how near it comes to the next
 
 ## Run it
 
@@ -78,7 +81,9 @@ version has to be newer than 1.8.0, which has no `TYPE sql` and no `TYPE calenda
    ```
 
    The others are `check_finance`, `check_operations`, `check_people`,
-   `check_wells`, `check_deliver`, and from 31 March on `check_new_columns`.
+   `check_wells`, `check_drilling`, `check_reservoir`, `check_seismic`,
+   `check_licences`, `check_ground`, `check_deliver`, and from 31 March on
+   `check_new_columns`.
 
 7. **Deliver the next day** and go on from step 5. Run the batch twice on the same
    day as well: the second run changes nothing.
@@ -87,12 +92,23 @@ version has to be newer than 1.8.0, which has no `TYPE sql` and no `TYPE calenda
 
 Take them in order: 27, 30 and 31 March and 1 April 2026.
 
+**In the office and on the platform**
+
 | Day | What happens | Where |
 | --- | --- | --- |
 | Fri 27 March | Everything is loaded for the first time. A well log gives the wrong height for its rig and is held | all, `wells/well_logs` |
 | Mon 30 March | A quantity reads `1O`, with the letter O: the order file is held. The equipment register is cut in the middle of a value: held. A sensor's test bench writes to the wrong folder and is left out. An invoice is sent twice and counted once. Pump B begins to shake | `purchasing/orders`, `operations/equipment`, `operations/sensor_readings`, `purchasing/supplier_invoices`, `operations/pump_health` |
 | Tue 31 March | The order file comes corrected and is loaded. Two sources have a new column, and their tables get it. A supplier is gone and a new one comes. A file of readings and one of invoices are cut: held. A log comes of a well nobody has registered: held | `purchasing/orders`, `operations/alarms`, `purchasing/suppliers`, `operations/sensor_readings`, `wells/well_logs` |
 | Wed 1 April | The cut files come whole. An old order file is corrected: one price changes and one line goes, and nothing else is touched. The supplier register is cut to a third, and nobody is taken out for it. New prices apply. The allocation system sends a column nobody told us of: held, since those numbers go to the authorities | `purchasing/fact_purchases`, `purchasing/suppliers`, `purchasing/price_agreements`, `operations/production_volumes` |
+
+**In the ground**
+
+| Day | What happens | Where |
+| --- | --- | --- |
+| Fri 27 March | NH-24 is being drilled and passes 10 metres from an old well. Two traces of a seismic line are dead. The simulator has one of two wells nine percent too high | `drilling/well_paths`, `seismic/line_check`, `reservoir/forecast_check` |
+| Mon 30 March | A survey has two digits swapped, and the hole seems to bend as no drill string can. A seismic line lies 75 metres from where the vessel went. A log says 412 where the tool recorded 41.2, and another part of it was read while the tools were stuck. An investigation of the seabed has a place in the wrong unit: held | `drilling/well_paths`, `seismic/line_check`, `wells/log_check`, `ground/ground` |
+| Tue 31 March | The survey and the line come corrected. New maps have less rock above the oil's lower edge, and there is less oil for it. The simulator is right for both wells | `reservoir/oil_in_place`, `reservoir/forecast_check` |
+| Wed 1 April | NH-24 is finished, and its last 90 metres are in the licence of another company. A new map of the licences comes, with one less on it. The investigation of the seabed is right | `licences/well_licence`, `licences/licences`, `ground/ground_strength` |
 
 ## Find an example
 
@@ -110,6 +126,13 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | EDIFACT | [supplier_invoices](pipelines/purchasing/supplier_invoices.sql) |
 | HL7 v2 and FHIR | [lab_results](pipelines/people/lab_results.sql), [health_certificates](pipelines/people/health_certificates.sql) |
 | Well logs (LAS) | [well_logs](pipelines/wells/well_logs.sql), [log_review](pipelines/wells/log_review.sql) |
+| Recordings of logging tools (DLIS) | [recordings](pipelines/wells/recordings.sql) |
+| Directional surveys (WITSML) | [surveys](pipelines/drilling/surveys.sql) |
+| Seismic and its navigation (SEG-Y, P1/90) | [seismic_lines](pipelines/seismic/seismic_lines.sql) |
+| Depth maps (ZMAP+) | [maps](pipelines/reservoir/maps.sql) |
+| Reservoir simulation (ECLIPSE) | [forecasts](pipelines/reservoir/forecasts.sql) |
+| A map with areas (shapefile, zipped) | [licences](pipelines/licences/licences.sql) |
+| Ground investigations (AGS4) | [ground](pipelines/ground/ground.sql) |
 | An API | [exchange_rates](pipelines/finance/exchange_rates.sql) |
 | A table, a view | [fact_purchases](pipelines/purchasing/fact_purchases.sql), [vibration_hourly](pipelines/operations/vibration_hourly.sql), [event_log](pipelines/operations/event_log.sql) |
 | Nothing, the engine makes it | [calendar](pipelines/finance/calendar.sql), [owner_calendar](pipelines/finance/owner_calendar.sql) |
@@ -130,6 +153,25 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | One day replaced, the others kept | [pump_health](pipelines/operations/pump_health.sql) |
 | Number keys that facts and dimensions share | [suppliers](pipelines/purchasing/suppliers.sql), [fact_purchases](pipelines/purchasing/fact_purchases.sql) |
 | Two sources in one table | [trips](pipelines/people/trips.sql), [event_log](pipelines/operations/event_log.sql) |
+| One source in several tables | [recordings](pipelines/wells/recordings.sql), [ground](pipelines/ground/ground.sql) |
+| Rows that stay when their source has been replaced | [oil_in_place](pipelines/reservoir/oil_in_place.sql) |
+
+**By what is worked out**
+
+Each is a script of plain SELECT statements that a flow names. A geologist or an
+engineer can read it, and change it, without knowing how a table is loaded.
+
+| The question | File |
+| --- | --- |
+| Does the invoice agree with the order and the receipt? | [match_invoices](pipelines/purchasing/calc) |
+| Which pump needs somebody to look at it? | [pump_health](pipelines/operations/calc) |
+| Where is the well, and how near does it come to the next? | [well_path](pipelines/drilling/calc/well_path.sql), [closest_approach](pipelines/drilling/calc/closest_approach.sql) |
+| How much of the rock is sand, and how porous is it? | [net_sand](pipelines/wells/calc/net_sand.sql) |
+| How much oil is there? | [oil_in_place](pipelines/reservoir/calc/oil_in_place.sql) |
+| Is the simulator right? | [forecast_check](pipelines/reservoir/calc/forecast_check.sql) |
+| Does the seismic lie where the vessel was? | [line_check](pipelines/seismic/calc/line_check.sql) |
+| Whose licence is the well in? | [well_licence](pipelines/licences/calc/well_licence.sql) |
+| How strong is the clay? | [ground_strength](pipelines/ground/calc/ground_strength.sql) |
 
 **By what can go wrong**
 
@@ -140,7 +182,8 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | A column that is new | [orders](pipelines/purchasing/orders.sql) follows it, [production_volumes](pipelines/operations/production_volumes.sql) stops for it |
 | A column that changes its type | [vibration](pipelines/operations/vibration.sql) |
 | An export that is too short | [suppliers](pipelines/purchasing/suppliers.sql) |
-| A file that breaks a rule of the business | [well_logs](pipelines/wells/well_logs.sql) |
+| A file that breaks a rule of the business | [well_logs](pipelines/wells/well_logs.sql), [ground](pipelines/ground/ground.sql) |
+| Two files that are right by themselves and do not agree | [log_check](pipelines/wells/log_check.sql), [line_check](pipelines/seismic/line_check.sql) |
 | Personal data that must not be loaded | [crew](pipelines/people/crew.sql), [health_certificates](pipelines/people/health_certificates.sql), [lab_results](pipelines/people/lab_results.sql) |
 
 **By what goes out**
@@ -164,7 +207,7 @@ writing, or start again from the first day.
 | `pipelines` | One file per pipeline, by subject. A script in `calc` is a calculation a pipeline names |
 | `runbook` | What a person runs when something is out of the ordinary |
 | `checks` | Pipelines that hold the tables to the rows they must have |
-| `rules` | Quality rules for well logs, and the well register they check against |
+| `rules` | Quality rules for well logs and ground investigations, and the well register they check against |
 | `schemas` | The Protobuf schema of the platform's gateway |
 | `setup` | Zones, schemas and the bank's API, run once |
 | `deliveries` | What the partners and source systems deliver, a folder per day |
@@ -190,10 +233,12 @@ they loaded, and says why deleting folders alone is not enough.
 
 The rows in `expected` are worked out by Python from the source files, by code that
 has nothing to do with DeltaForge. That is what makes them worth comparing with.
+Files of the oil industry are written and read with the libraries its own people
+use, and where a pipeline has a formula, Python gets to the number another way.
 When you change what a partner delivers, or a rule, write both anew:
 
 ```
-pip install pyarrow fastavro
+pip install pyarrow fastavro numpy dliswriter dlisio segyio resfo pyshp shapely
 cd tools
 python make_deliveries.py
 python expected.py
