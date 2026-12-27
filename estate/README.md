@@ -38,8 +38,8 @@ makes, and what to look for day by day.
 ## Run it
 
 You need a DeltaForge installation you can sign in to, and its command line. The
-version has to be newer than 1.8.0, which has no `TYPE sql`, no `TYPE calendar`
-and no `DELETE_WHEN`.
+version has to be newer than 1.8.0, which has no `TYPE sql`, no `TYPE calendar`,
+no `DELETE_WHEN` and no `DATASETS`.
 
 1. **Say where you cloned it.** Write your folder in the place of
    `C:/nordhavet/estate` in [setup/1_zones.sql](setup/1_zones.sql).
@@ -98,8 +98,8 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | Day | What happens | Where |
 | --- | --- | --- |
 | Fri 27 March | Everything is loaded for the first time. A well log gives the wrong height for its rig and is held | all, `wells/well_logs` |
-| Mon 30 March | A quantity reads `1O`, with the letter O: the order file is held. The equipment register is cut in the middle of a value: held. A sensor's test bench writes to the wrong folder and is left out. An invoice is sent twice and counted once. Pump B begins to shake. A hired lift goes back to its owner | `purchasing/orders`, `operations/equipment`, `operations/sensor_readings`, `purchasing/supplier_invoices`, `operations/pump_health`, `operations/hired_items` |
-| Tue 31 March | The order file comes corrected and is loaded. Two sources have a new column, and their tables get it. A supplier is gone and a new one comes. A file of readings and one of invoices are cut: held. A log comes of a well nobody has registered: held. A scanner that had no network sends what it read on Saturday, after Monday's changes | `purchasing/orders`, `operations/alarms`, `purchasing/suppliers`, `operations/sensor_readings`, `wells/well_logs`, `operations/hired_items` |
+| Mon 30 March | A quantity reads `1O`, with the letter O: the order file is held. The equipment register is cut in the middle of a value: held. A sensor's test bench writes to the wrong folder and is left out. An invoice is sent twice and counted once. Pump B begins to shake. A hired lift goes back to its owner. A spare part comes aboard and is used before Monday | `purchasing/orders`, `operations/equipment`, `operations/sensor_readings`, `purchasing/supplier_invoices`, `operations/pump_health`, `operations/hired_items`, `operations/spare_parts` |
+| Tue 31 March | The order file comes corrected and is loaded. Two sources have a new column, and their tables get it. A supplier is gone and a new one comes. A file of readings and one of invoices are cut: held. A log comes of a well nobody has registered: held. A scanner that had no network sends what it read on Saturday, after Monday's changes. Sunday's list of the store room turns up after Monday's | `purchasing/orders`, `operations/alarms`, `purchasing/suppliers`, `operations/sensor_readings`, `wells/well_logs`, `operations/hired_items`, `operations/spare_parts` |
 | Wed 1 April | The cut files come whole. An old order file is corrected: one price changes and one line goes, and nothing else is touched. The supplier register is cut to a third, and nobody is taken out for it. New prices apply. The allocation system sends a column nobody told us of: held, since those numbers go to the authorities | `purchasing/fact_purchases`, `purchasing/suppliers`, `purchasing/price_agreements`, `operations/production_volumes` |
 
 **In the ground**
@@ -148,6 +148,7 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | Every row that was ever different | [verdict_log](pipelines/purchasing/verdict_log.sql) |
 | Every earlier version of a row | [suppliers](pipelines/purchasing/suppliers.sql), [crew](pipelines/people/crew.sql) |
 | A source that sends only its changes, deletes among them | [hired_items](pipelines/operations/hired_items.sql) |
+| A source that sends all of it every day, where the newest list says what is gone | [spare_parts](pipelines/operations/spare_parts.sql) |
 | A history dated by when something happened, not by when it was loaded | [hired_items](pipelines/operations/hired_items.sql) |
 | What is gone to be marked | [materials](pipelines/purchasing/materials.sql), [work_orders](pipelines/operations/work_orders.sql) |
 | The newest file to replace all before it | [price_agreements](pipelines/purchasing/price_agreements.sql) |
@@ -186,6 +187,7 @@ engineer can read it, and change it, without knowing how a table is loaded.
 | A column that changes its type | [vibration](pipelines/operations/vibration.sql) |
 | An export that is too short | [suppliers](pipelines/purchasing/suppliers.sql) |
 | A change that comes after a newer one | [hired_items](pipelines/operations/hired_items.sql) |
+| A list that comes after a newer one | [spare_parts](pipelines/operations/spare_parts.sql) |
 | A file that breaks a rule of the business | [well_logs](pipelines/wells/well_logs.sql), [ground](pipelines/ground/ground.sql) |
 | Two files that are right by themselves and do not agree | [log_check](pipelines/wells/log_check.sql), [line_check](pipelines/seismic/line_check.sql) |
 | Personal data that must not be loaded | [crew](pipelines/people/crew.sql), [health_certificates](pipelines/people/health_certificates.sql), [lab_results](pipelines/people/lab_results.sql) |

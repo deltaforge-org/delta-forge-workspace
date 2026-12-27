@@ -204,6 +204,36 @@ SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT
 UNION ALL
 SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
 
+-- nordhavet.silver.spare_parts
+FLOW expected_spare_parts
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.spare_parts
+  COLUMNS (
+    day DATE,
+    part_no STRING,
+    description STRING,
+    shelf STRING,
+    quantity DECIMAL(18,3),
+    counted_on DATE,
+    is_gone BOOLEAN
+  )
+  WITH (FILE_PATTERN = 'spare_parts.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT part_no, description, shelf, quantity, counted_on, is_gone
+  FROM nordhavet.expected.spare_parts
+  WHERE day = $day
+),
+has AS (
+  SELECT part_no, description, shelf, quantity, counted_on, df_deleted_at IS NOT NULL AS is_gone
+  FROM nordhavet.silver.spare_parts
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
 -- nordhavet.bronze.production_volumes
 FLOW expected_production_volumes
   TYPE csv

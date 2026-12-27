@@ -1,0 +1,38 @@
+day,part_no,description,shelf,quantity,counted_on,is_gone
+2026-03-27,SP-1001,"Mechanical seal, pump B",A1,4,2026-03-27,false
+2026-03-27,SP-1002,Bearing 6310,A1,12,2026-03-27,false
+2026-03-27,SP-1003,"Filter element, 10 micron",A2,30,2026-03-27,false
+2026-03-27,SP-1004,"Gasket set, heat exchanger",A3,6,2026-03-27,false
+2026-03-27,SP-1005,"Pressure transmitter, 0 to 400 bar",B1,2,2026-03-27,false
+2026-03-27,SP-1006,"Valve actuator, XV-1101",B2,1,2026-03-27,false
+2026-03-27,SP-1007,Cable gland M25,B3,80,2026-03-27,false
+2026-03-27,SP-1008,"Hydraulic oil, 20 l",C1,15,2026-03-27,false
+2026-03-30,SP-1001,"Mechanical seal, pump B",A1,3,2026-03-30,false
+2026-03-30,SP-1002,Bearing 6310,A1,12,2026-03-30,false
+2026-03-30,SP-1003,"Filter element, 10 micron",A2,27,2026-03-30,false
+2026-03-30,SP-1004,"Gasket set, heat exchanger",A3,6,2026-03-30,false
+2026-03-30,SP-1005,"Pressure transmitter, 0 to 400 bar",B1,2,2026-03-30,false
+2026-03-30,SP-1006,"Valve actuator, XV-1101",B2,1,2026-03-28,true
+2026-03-30,SP-1007,Cable gland M25,B3,80,2026-03-30,false
+2026-03-30,SP-1008,"Hydraulic oil, 20 l",C1,15,2026-03-30,false
+2026-03-30,SP-1009,"Impeller, pump B",B2,1,2026-03-30,true
+2026-03-31,SP-1001,"Mechanical seal, pump B",A1,3,2026-03-31,false
+2026-03-31,SP-1002,Bearing 6310,A1,12,2026-03-31,false
+2026-03-31,SP-1003,"Filter element, 10 micron",A2,25,2026-03-31,false
+2026-03-31,SP-1004,"Gasket set, heat exchanger",A3,6,2026-03-31,false
+2026-03-31,SP-1005,"Pressure transmitter, 0 to 400 bar",B1,2,2026-03-31,false
+2026-03-31,SP-1006,"Valve actuator, XV-1101",B2,1,2026-03-28,true
+2026-03-31,SP-1007,Cable gland M25,B3,80,2026-03-31,false
+2026-03-31,SP-1008,"Hydraulic oil, 20 l",C1,15,2026-03-31,false
+2026-03-31,SP-1009,"Impeller, pump B",B2,1,2026-03-30,true
+2026-03-31,SP-1010,"Coupling, pump B",A1,1,2026-03-31,false
+2026-04-01,SP-1001,"Mechanical seal, pump B",A1,3,2026-04-01,false
+2026-04-01,SP-1002,Bearing 6310,A1,12,2026-04-01,false
+2026-04-01,SP-1003,"Filter element, 10 micron",A2,25,2026-04-01,false
+2026-04-01,SP-1004,"Gasket set, heat exchanger",A3,6,2026-04-01,false
+2026-04-01,SP-1005,"Pressure transmitter, 0 to 400 bar",B1,2,2026-04-01,false
+2026-04-01,SP-1006,"Valve actuator, XV-1101",B2,2,2026-04-01,false
+2026-04-01,SP-1007,Cable gland M25,B3,80,2026-04-01,false
+2026-04-01,SP-1008,"Hydraulic oil, 20 l",C1,15,2026-04-01,false
+2026-04-01,SP-1009,"Impeller, pump B",B2,1,2026-03-30,true
+2026-04-01,SP-1010,"Coupling, pump B",A1,1,2026-04-01,false

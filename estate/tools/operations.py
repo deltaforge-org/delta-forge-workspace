@@ -1,6 +1,6 @@
 """What the platform Isbre A sends: sensor readings, alarms, the equipment
-register, work orders, changes of what is hired, production volumes and vibration
-of its pumps."""
+register, work orders, changes of what is hired, the lists of its store room,
+production volumes and vibration of its pumps."""
 
 import datetime as dt
 import io
@@ -320,6 +320,52 @@ def hire():
 
 
 # --------------------------------------------------------------------------
+# The store room: CSV, every part there is, counted every evening
+# --------------------------------------------------------------------------
+
+
+def stores():
+    parts = {
+        "SP-1001": ["Mechanical seal, pump B", "A1", 4],
+        "SP-1002": ["Bearing 6310", "A1", 12],
+        "SP-1003": ["Filter element, 10 micron", "A2", 30],
+        "SP-1004": ["Gasket set, heat exchanger", "A3", 6],
+        "SP-1005": ["Pressure transmitter, 0 to 400 bar", "B1", 2],
+        "SP-1006": ["Valve actuator, XV-1101", "B2", 1],
+        "SP-1007": ["Cable gland M25", "B3", 80],
+        "SP-1008": ["Hydraulic oil, 20 l", "C1", 15],
+    }
+
+    def counted(delivered, evening):
+        lines = ["counted_on,part_no,description,shelf,quantity"]
+        for number, (description, shelf, quantity) in sorted(parts.items()):
+            lines.append(f'{evening},{number},"{description}",{shelf},{quantity}')
+        put(delivered, f"operations/stores/stock_{evening:%Y%m%d}.csv", "\n".join(lines) + "\n")
+
+    saturday, sunday = MONDAY - dt.timedelta(days=2), MONDAY - dt.timedelta(days=1)
+    counted(FRIDAY, FRIDAY)
+    # Saturday: the last actuator is used, and an impeller comes aboard.
+    del parts["SP-1006"]
+    parts["SP-1003"][2] = 27
+    parts["SP-1009"] = ["Impeller, pump B", "B2", 1]
+    counted(MONDAY, saturday)
+    # Sunday: the impeller is moved. This list gets lost on its way, until Tuesday.
+    parts["SP-1009"][1] = "A1"
+    counted(TUESDAY, sunday)
+    # Monday: the impeller and a seal went into the pump.
+    del parts["SP-1009"]
+    parts["SP-1001"][2] = 3
+    counted(MONDAY, MONDAY)
+    # Tuesday: a coupling for the same pump, which still shakes.
+    parts["SP-1010"] = ["Coupling, pump B", "A1", 1]
+    parts["SP-1003"][2] = 25
+    counted(TUESDAY, TUESDAY)
+    # Wednesday: a new actuator comes with the supply boat.
+    parts["SP-1006"] = ["Valve actuator, XV-1101", "B2", 2]
+    counted(WEDNESDAY, WEDNESDAY)
+
+
+# --------------------------------------------------------------------------
 # Production volumes: ORC, the month so far, in versions
 # --------------------------------------------------------------------------
 
@@ -421,5 +467,6 @@ def write():
     equipment()
     work_orders()
     hire()
+    stores()
     volumes()
     vibration()

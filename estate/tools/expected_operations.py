@@ -232,6 +232,39 @@ def hired_items_history(day):
 
 
 # --------------------------------------------------------------------------
+# The store room
+# --------------------------------------------------------------------------
+
+
+def spare_parts(day):
+    """Each part as the last list with it had it, marked where the newest list has
+    it no more, with the evening it was first missed. A list that turns up after a
+    newer one was read counts for nothing."""
+    kept, newest = {}, ""
+    for delivered in (each for each in DAYS if each <= day):
+        lists = {}
+        for contents in versions(delivered, "operations/stores", r"\.csv$").values():
+            for line in csv.DictReader(io.StringIO(contents[-1].decode("utf-8"))):
+                lists.setdefault(line["counted_on"], []).append(line)
+        for evening in sorted(each for each in lists if each > newest):
+            there = {line["part_no"] for line in lists[evening]}
+            for number, row in kept.items():
+                if number not in there and not row["is_gone"]:
+                    row.update(is_gone=True, counted_on=dt.date.fromisoformat(evening))
+            for line in lists[evening]:
+                kept[line["part_no"]] = {
+                    "part_no": line["part_no"],
+                    "description": line["description"],
+                    "shelf": line["shelf"],
+                    "quantity": int(line["quantity"]),
+                    "counted_on": dt.date.fromisoformat(evening),
+                    "is_gone": False,
+                }
+            newest = evening
+    return list(kept.values())
+
+
+# --------------------------------------------------------------------------
 # Production
 # --------------------------------------------------------------------------
 
@@ -398,6 +431,7 @@ TABLES = [
             "is_current": "df_is_current",
         },
     ),
+    ("nordhavet.silver.spare_parts", spare_parts, "", {"is_gone": "df_deleted_at IS NOT NULL"}),
     ("nordhavet.bronze.production_volumes", production_volumes, "", {}),
     ("nordhavet.gold.fact_production", fact_production, "", {}),
     ("nordhavet.silver.vibration_hourly", vibration_hourly, "", {}),
