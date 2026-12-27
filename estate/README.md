@@ -203,8 +203,9 @@ engineer can read it, and change it, without knowing how a table is loaded.
 | An archive of what came in | [archive_deliveries](pipelines/deliver/archive_deliveries.sql) |
 
 **When a person has to step in**, see [runbook](runbook): let in a held file, load
-files again, take a file out, hold a table to its source, try a load without
-writing, or start again from the first day.
+files again, take a file out, hold a table to its source, write the checks that a
+table holds what its files hold, try a load without writing, or start again from
+the first day.
 
 ## What is in each folder
 
