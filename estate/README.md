@@ -34,7 +34,8 @@ makes, and what to look for day by day.
 
 ## Run it
 
-You need a DeltaForge installation you can sign in to, and its command line.
+You need a DeltaForge installation you can sign in to, and its command line. The
+version has to be newer than 1.8.0, which has no `TYPE sql` and no `TYPE calendar`.
 
 1. **Say where you cloned it.** Write your folder in the place of
    `C:/nordhavet/estate` in [setup/1_zones.sql](setup/1_zones.sql).
