@@ -1,0 +1,335 @@
+"""What the tables of operations must hold, worked out from the platform's files."""
+
+import datetime as dt
+import io
+import json
+import struct
+from decimal import Decimal
+
+import fastavro
+import pyarrow.orc as orc
+import pyarrow.parquet as pq
+
+from reading import DAYS, ESTATE, money, versions
+
+UTC = dt.timezone.utc
+
+
+def moment(text):
+    return dt.datetime.fromisoformat(text.replace("Z", "+00:00")) if text else None
+
+
+def said(moment):
+    """A time as the checks read it: in UTC, with its zone."""
+    return f"{moment.astimezone(UTC):%Y-%m-%dT%H:%M:%SZ}" if moment else None
+
+
+# --------------------------------------------------------------------------
+# Protobuf, read by its wire format and the field numbers of gateway.proto
+# --------------------------------------------------------------------------
+
+
+def fields(raw):
+    """(field number, value) of a message, or ValueError where it is cut."""
+    at = 0
+
+    def varint():
+        nonlocal at
+        number, shift = 0, 0
+        while True:
+            if at >= len(raw):
+                raise ValueError("cut")
+            byte = raw[at]
+            at += 1
+            number |= (byte & 0x7F) << shift
+            shift += 7
+            if byte < 0x80:
+                return number
+
+    while at < len(raw):
+        key = varint()
+        kind = key & 7
+        if kind == 0:
+            yield key >> 3, varint()
+            continue
+        size = {1: 8, 2: None, 5: 4}[kind]
+        size = varint() if size is None else size
+        if at + size > len(raw):
+            raise ValueError("cut")
+        yield key >> 3, raw[at : at + size]
+        at += size
+
+
+def instant(raw):
+    return dt.datetime.fromtimestamp(dict(fields(raw)).get(1, 0), UTC)
+
+
+def sensor_readings(day):
+    rows = []
+    for contents in versions(day, "operations/gateway", r"^isbre-a/.*\.pb$").values():
+        for content in reversed(contents):  # the newest version that is whole
+            try:
+                message = list(fields(content))
+                file_rows = []
+                for number, value in message:
+                    if number == 4:
+                        reading = dict(fields(value))
+                        file_rows.append(
+                            {
+                                "gateway": dict(message)[1].decode(),
+                                "tag": reading[1].decode(),
+                                "read_at": said(instant(reading[2])),
+                                "value": struct.unpack("<d", reading[3])[0],
+                                "unit": reading[5].decode(),
+                                "quality": ["GOOD", "UNCERTAIN", "BAD"][reading.get(4, 0)],
+                            }
+                        )
+            except ValueError:
+                continue
+            rows += file_rows
+            break
+    return rows
+
+
+# --------------------------------------------------------------------------
+# Alarms, equipment and work orders
+# --------------------------------------------------------------------------
+
+
+def number(text):
+    try:
+        return Decimal(text)
+    except ArithmeticError:
+        return None
+
+
+def alarms(day):
+    rows = []
+    for contents in versions(day, "operations/alarms", r"\.ndjson$").values():
+        for line in contents[-1].decode("utf-8").splitlines():
+            try:
+                alarm = json.loads(line)
+            except ValueError:
+                continue
+            value = number(alarm["reading"]["value"])
+            rows.append(
+                {
+                    "alarm_no": alarm["alarmNo"],
+                    "tag": alarm["tag"],
+                    "raised_at": said(moment(alarm["raisedAt"])),
+                    "cleared_at": said(moment(alarm["clearedAt"])),
+                    "priority": alarm["priority"],
+                    "reading": money(value) if value is not None else None,
+                    "alarm_limit": money(number(alarm["reading"]["limit"])),
+                    "loop_no": alarm["loop"],
+                    "message": alarm["text"],
+                    "shift": alarm.get("shift"),
+                    "concat_key": f'{alarm["tag"]}/{alarm["alarmNo"]}',
+                }
+            )
+    return rows
+
+
+def register(text):
+    """The lines of the equipment register, or None when it ends in a quote."""
+    lines, line, value, quoted, at = [], [], "", False, 0
+    while at < len(text):
+        sign = text[at]
+        if quoted and sign == "\\":
+            at += 1
+            value += text[at] if at < len(text) else ""
+        elif sign == '"':
+            quoted = not quoted
+        elif sign == "," and not quoted:
+            line, value = line + [value], ""
+        elif sign == "\n" and not quoted:
+            lines, line, value = lines + [line + [value]], [], ""
+        else:
+            value += sign
+        at += 1
+    if quoted:
+        return None
+    return [dict(zip(lines[0], each)) for each in lines[1:]]
+
+
+def equipment(day):
+    known = {}
+    for content in (c for v in versions(day, "operations/equipment", r"\.csv$").values() for c in v):
+        read = register(content.decode("utf-8"))
+        if read is not None:
+            known = {row["tag"]: row for row in read}
+    return [dict(row, installed=dt.date.fromisoformat(row["installed"])) for row in known.values()]
+
+
+def work_orders(day):
+    """Each work order ever sent, as it was last; marked once it is gone."""
+    kept = {}
+    for _, contents in sorted(versions(day, "operations/maintenance", r"\.avro$").items()):
+        rows = {row["work_order_no"]: row for row in fastavro.reader(io.BytesIO(contents[-1]))}
+        there = {key: row for key, row in rows.items() if row["status"] != "CANCELLED"}
+        for key, row in kept.items():
+            if key not in there and row["status"] != "DONE" and row["created_on"] >= dt.date(2017, 1, 1):
+                row["is_gone"] = True
+        for key, row in there.items():
+            kept[key] = {name: value for name, value in row.items() if name != "exported_at"} | {"is_gone": False}
+    return list(kept.values())
+
+
+# --------------------------------------------------------------------------
+# Production
+# --------------------------------------------------------------------------
+
+AGREED = ["well_no", "production_day", "oil_sm3", "gas_sm3", "water_sm3", "hours_on", "version"]
+
+
+def production_volumes(day):
+    rows = []
+    for contents in versions(day, "operations/allocation", r"\.orc$").values():
+        table = orc.read_table(io.BytesIO(contents[-1]))
+        if table.column_names == AGREED:  # another layout is held
+            rows += table.to_pylist()
+    return rows
+
+
+def fact_production(day):
+    kept = {}
+    for row in sorted(production_volumes(day), key=lambda row: row["version"]):
+        key = row["well_no"], row["production_day"]
+        amounts = {name: value for name, value in row.items() if name != "version"}
+        if key not in kept or any(kept[key][name] != value for name, value in amounts.items()):
+            kept[key] = {"date_key": int(f"{row['production_day']:%Y%m%d}"), **row}
+    return list(kept.values())
+
+
+# --------------------------------------------------------------------------
+# Vibration, and what is made of it
+# --------------------------------------------------------------------------
+
+
+def vibration(day):
+    rows = []
+    for name, contents in versions(day, "operations/vibration", r"\.parquet$").items():
+        year, month, of = (int(part.split("=")[1]) for part in name.split("/")[:3])
+        if dt.date(year, month, of) >= dt.date(2026, 3, 23):
+            rows += pq.ParquetFile(io.BytesIO(contents[-1])).read().to_pylist()
+    return rows
+
+
+def vibration_hourly(day):
+    hours = {}
+    for row in vibration(day):
+        hours.setdefault((row["pump"], row["measured_at"].replace(minute=0)), []).append(row)
+    return [
+        {
+            "pump": pump,
+            "hour_start": said(hour),
+            "rms_mean": money(sum(Decimal(row["rms_mm_s"]) for row in rows) / len(rows), "0.001"),
+            "rms_max": money(max(Decimal(row["rms_mm_s"]) for row in rows), "0.001"),
+            "bearing_max_c": money(max(Decimal(row["bearing_c"]) for row in rows)),
+            "readings": len(rows),
+        }
+        for (pump, hour), rows in hours.items()
+    ]
+
+
+def pump_health(day):
+    """A day's rows are those of the run that loaded it: later alarms and work
+    orders do not change them."""
+    return [row for each in DAYS if each <= day for row in health_of(each)]
+
+
+def health_of(day):
+    days = {}
+    for row in vibration_hourly(day):
+        days.setdefault((row["pump"], row["hour_start"][:10]), []).append(row)
+    whole = {key: rows for key, rows in days.items() if len(rows) == 24}
+    newest = max(of for _, of in whole)
+    mean = {key: sum(row["rms_mean"] for row in rows) / 24 for key, rows in whole.items()}
+    rows = []
+    for pump in sorted({pump for pump, _ in whole}):
+        before = [value for (one, of), value in mean.items() if one == pump and of < newest]
+        usual = sum(before) / len(before)
+        now = mean[pump, newest]
+        orders = [
+            order["work_order_no"]
+            for order in work_orders(day)
+            if order["tag"] == pump and order["status"] in ("OPEN", "STARTED") and not order["is_gone"]
+        ]
+        verdict = "good"
+        if now > Decimal("7.1"):
+            verdict = "work order open" if orders else "needs a work order"
+        elif now > Decimal("1.25") * usual:
+            verdict = "watch"
+        rows.append(
+            {
+                "health_day": dt.date.fromisoformat(newest),
+                "pump": pump,
+                "rms_mean": money(now),
+                "rms_usual": money(usual),
+                "bearing_max_c": max(row["bearing_max_c"] for row in whole[pump, newest]),
+                "alarms": sum(1 for alarm in alarms(day) if alarm["tag"] == pump and alarm["raised_at"][:10] == newest),
+                "work_order_no": min(orders) if orders else None,
+                "verdict": verdict,
+            }
+        )
+    return rows
+
+
+def event_log(day):
+    rows = [
+        {
+            "kind": "alarm",
+            "event_no": alarm["alarm_no"],
+            "tag": alarm["tag"],
+            "happened_at": alarm["raised_at"],
+            "what": alarm["message"],
+            "still_on": alarm["cleared_at"] is None,
+        }
+        for alarm in alarms(day)
+    ]
+    for order in work_orders(day):
+        if not order["is_gone"] and order["created_on"] >= dt.date(2026, 1, 1):
+            rows.append(
+                {
+                    "kind": "work order",
+                    "event_no": int(order["work_order_no"][3:].replace("-", "")),
+                    "tag": order["tag"],
+                    "happened_at": f"{order['created_on']}T00:00:00Z",
+                    "what": order["title"],
+                    "still_on": order["status"] in ("OPEN", "STARTED"),
+                }
+            )
+    return rows
+
+
+TYPES = {
+    "read_at": "TIMESTAMP",
+    "raised_at": "TIMESTAMP",
+    "cleared_at": "TIMESTAMP",
+    "hour_start": "TIMESTAMP",
+    "happened_at": "TIMESTAMP",
+    "value": "DOUBLE",
+    "reading": "DECIMAL(10,2)",
+    "alarm_limit": "DECIMAL(10,2)",
+    "hours": "DECIMAL(8,2)",
+    "oil_sm3": "DECIMAL(12,2)",
+    "gas_sm3": "DECIMAL(14,2)",
+    "water_sm3": "DECIMAL(12,2)",
+    "hours_on": "DECIMAL(4,1)",
+    "rms_mean": "DECIMAL(9,3)",
+    "rms_max": "DECIMAL(9,3)",
+    "rms_usual": "DECIMAL(9,2)",
+    "bearing_max_c": "DECIMAL(9,2)",
+}
+
+TABLES = [
+    ("nordhavet.bronze.sensor_readings", sensor_readings, "", {}),
+    ("nordhavet.bronze.alarms", alarms, "", {"concat_key": "df_concat_key"}, ["shift"]),
+    ("nordhavet.gold.dim_equipment", equipment, "", {}),
+    ("nordhavet.silver.work_orders", work_orders, "", {"is_gone": "df_deleted_at IS NOT NULL"}),
+    ("nordhavet.bronze.production_volumes", production_volumes, "", {}),
+    ("nordhavet.gold.fact_production", fact_production, "", {}),
+    ("nordhavet.silver.vibration_hourly", vibration_hourly, "", {}),
+    ("nordhavet.gold.event_log", event_log, "", {}),
+    ("nordhavet.gold.pump_health", pump_health, "", {}),
+]

@@ -1,8 +1,39 @@
 {
   "version": 2,
   "generatedAt": "2026-04-03T18:00:00Z",
-  "projectCount": 13,
+  "projectCount": 14,
   "projects": [
+    {
+      "id": "estate",
+      "path": "estate",
+      "name": "The estate of Nordhavet Energy",
+      "summary": "The data platform of a made-up energy company, from the files its partners deliver to the files it sends out. Every load is a FLOW, and every type and every setting of a flow is shown where it is needed. Comes with four days of deliveries and the rows each table must have after each day.",
+      "industry": "energy",
+      "categories": [
+        "pipeline",
+        "medallion",
+        "incremental-load",
+        "data-protection"
+      ],
+      "tags": [
+        "FLOW",
+        "star-schema",
+        "SCD2",
+        "files",
+        "API",
+        "EDIFACT",
+        "HL7",
+        "FHIR",
+        "Protobuf",
+        "well-logs",
+        "OSDU",
+        "quality-rules"
+      ],
+      "difficulty": "advanced",
+      "loadType": "incremental",
+      "author": "DeltaForge Team",
+      "version": "1.0.0"
+    },
     {
       "id": "banking-transactions",
       "path": "local/banking-transactions",

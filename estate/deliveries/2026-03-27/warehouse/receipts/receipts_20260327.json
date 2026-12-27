@@ -1,0 +1,1289 @@
+{
+ "warehouse": {
+  "code": "QUAY4",
+  "name": "Quay 4, Tananger"
+ },
+ "sentAt": "2026-03-27T18:30:00+01:00",
+ "receipts": [
+  {
+   "receiptNo": "GR-30001",
+   "receivedAt": "2026-01-13T09:11:00+01:00",
+   "orderNo": "0045101",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2015",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30002",
+   "receivedAt": "2026-01-22T12:11:00+01:00",
+   "orderNo": "0045103",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2007",
+     "quantity": 4.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30003",
+   "receivedAt": "2026-01-26T13:10:00+01:00",
+   "orderNo": "0045105",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2008",
+     "quantity": 538.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30004",
+   "receivedAt": "2026-01-26T15:16:00+01:00",
+   "orderNo": "0045101",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2015",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30005",
+   "receivedAt": "2026-01-28T07:56:00+01:00",
+   "orderNo": "0045102",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2012",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30006",
+   "receivedAt": "2026-01-29T14:12:00+01:00",
+   "orderNo": "0045102",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2012",
+     "quantity": 12.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30007",
+   "receivedAt": "2026-01-30T07:01:00+01:00",
+   "orderNo": "0045107",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2013",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30008",
+   "receivedAt": "2026-01-30T12:02:00+01:00",
+   "orderNo": "0045103",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2007",
+     "quantity": 5.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30009",
+   "receivedAt": "2026-02-02T11:45:00+01:00",
+   "orderNo": "0045106",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2015",
+     "quantity": 2.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30010",
+   "receivedAt": "2026-02-02T13:02:00+01:00",
+   "orderNo": "0045103",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2007",
+     "quantity": 11.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30011",
+   "receivedAt": "2026-02-04T14:29:00+01:00",
+   "orderNo": "0045108",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2010",
+     "quantity": 6.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30012",
+   "receivedAt": "2026-02-05T08:21:00+01:00",
+   "orderNo": "0045103",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2007",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30013",
+   "receivedAt": "2026-02-05T17:51:00+01:00",
+   "orderNo": "0045101",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2015",
+     "quantity": 4.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30014",
+   "receivedAt": "2026-02-09T08:32:00+01:00",
+   "orderNo": "0045111",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2003",
+     "quantity": 907.25,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30015",
+   "receivedAt": "2026-02-09T08:37:00+01:00",
+   "orderNo": "0045110",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2015",
+     "quantity": 2.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30016",
+   "receivedAt": "2026-02-09T10:02:00+01:00",
+   "orderNo": "0045113",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2007",
+     "quantity": 4.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30017",
+   "receivedAt": "2026-02-11T08:36:00+01:00",
+   "orderNo": "0045106",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2015",
+     "quantity": 4.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30018",
+   "receivedAt": "2026-02-11T12:21:00+01:00",
+   "orderNo": "0045108",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2010",
+     "quantity": 10.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30019",
+   "receivedAt": "2026-02-11T14:01:00+01:00",
+   "orderNo": "0045109",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2004",
+     "quantity": 446.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30020",
+   "receivedAt": "2026-02-12T08:14:00+01:00",
+   "orderNo": "0045111",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2003",
+     "quantity": 370.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30021",
+   "receivedAt": "2026-02-12T09:01:00+01:00",
+   "orderNo": "0045111",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2004",
+     "quantity": 426.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30022",
+   "receivedAt": "2026-02-12T09:23:00+01:00",
+   "orderNo": "0045107",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2013",
+     "quantity": 4.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30023",
+   "receivedAt": "2026-02-12T12:03:00+01:00",
+   "orderNo": "0045104",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2003",
+     "quantity": 2216.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30024",
+   "receivedAt": "2026-02-12T14:20:00+01:00",
+   "orderNo": "0045101",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2015",
+     "quantity": 5.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30025",
+   "receivedAt": "2026-02-16T08:55:00+01:00",
+   "orderNo": "0045109",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2003",
+     "quantity": 2472.25,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30026",
+   "receivedAt": "2026-02-16T11:15:00+01:00",
+   "orderNo": "0045112",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2016",
+     "quantity": 37.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30027",
+   "receivedAt": "2026-02-16T13:40:00+01:00",
+   "orderNo": "0045106",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2015",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30028",
+   "receivedAt": "2026-02-18T07:48:00+01:00",
+   "orderNo": "0045106",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2015",
+     "quantity": 5.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30029",
+   "receivedAt": "2026-02-18T11:04:00+01:00",
+   "orderNo": "0045111",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2004",
+     "quantity": 106.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30030",
+   "receivedAt": "2026-02-19T07:24:00+01:00",
+   "orderNo": "0045107",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2013",
+     "quantity": 4.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30031",
+   "receivedAt": "2026-02-23T09:40:00+01:00",
+   "orderNo": "0045117",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2001",
+     "quantity": 4.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30032",
+   "receivedAt": "2026-02-23T11:31:00+01:00",
+   "orderNo": "0045110",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2015",
+     "quantity": 6.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30033",
+   "receivedAt": "2026-02-23T11:48:00+01:00",
+   "orderNo": "0045118",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2008",
+     "quantity": 56.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30034",
+   "receivedAt": "2026-02-23T14:26:00+01:00",
+   "orderNo": "0045114",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2012",
+     "quantity": 11.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30035",
+   "receivedAt": "2026-02-23T17:31:00+01:00",
+   "orderNo": "0045118",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2009",
+     "quantity": 2.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30036",
+   "receivedAt": "2026-02-24T13:48:00+01:00",
+   "orderNo": "0045116",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2015",
+     "quantity": 8.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30037",
+   "receivedAt": "2026-02-25T09:21:00+01:00",
+   "orderNo": "0045110",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2015",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30038",
+   "receivedAt": "2026-02-26T10:36:00+01:00",
+   "orderNo": "0045119",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2001",
+     "quantity": 8.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30039",
+   "receivedAt": "2026-03-02T07:50:00+01:00",
+   "orderNo": "0045117",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2002",
+     "quantity": 10.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30040",
+   "receivedAt": "2026-03-02T08:26:00+01:00",
+   "orderNo": "0045117",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2001",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30041",
+   "receivedAt": "2026-03-02T12:59:00+01:00",
+   "orderNo": "0045109",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2003",
+     "quantity": 170.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30042",
+   "receivedAt": "2026-03-02T13:11:00+01:00",
+   "orderNo": "0045121",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2010",
+     "quantity": 6.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30043",
+   "receivedAt": "2026-03-03T16:27:00+01:00",
+   "orderNo": "0045123",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2009",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30044",
+   "receivedAt": "2026-03-09T07:06:00+01:00",
+   "orderNo": "0045121",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2010",
+     "quantity": 11.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30045",
+   "receivedAt": "2026-03-09T09:49:00+01:00",
+   "orderNo": "0045125",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2011",
+     "quantity": 8.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30046",
+   "receivedAt": "2026-03-09T11:02:00+01:00",
+   "orderNo": "0045123",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2009",
+     "quantity": 7.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30047",
+   "receivedAt": "2026-03-09T11:22:00+01:00",
+   "orderNo": "0045121",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2010",
+     "quantity": 6.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30048",
+   "receivedAt": "2026-03-09T11:35:00+01:00",
+   "orderNo": "0045124",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2012",
+     "quantity": 7.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30049",
+   "receivedAt": "2026-03-09T11:43:00+01:00",
+   "orderNo": "0045109",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2003",
+     "quantity": 42.25,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30050",
+   "receivedAt": "2026-03-09T11:49:00+01:00",
+   "orderNo": "0045120",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2013",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30051",
+   "receivedAt": "2026-03-09T14:48:00+01:00",
+   "orderNo": "0045117",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2001",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30052",
+   "receivedAt": "2026-03-09T15:30:00+01:00",
+   "orderNo": "0045115",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2002",
+     "quantity": 4.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30053",
+   "receivedAt": "2026-03-09T17:16:00+01:00",
+   "orderNo": "0045116",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2015",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30054",
+   "receivedAt": "2026-03-10T08:41:00+01:00",
+   "orderNo": "0045120",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2013",
+     "quantity": 10.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30055",
+   "receivedAt": "2026-03-10T10:52:00+01:00",
+   "orderNo": "0045119",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2001",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30056",
+   "receivedAt": "2026-03-10T14:53:00+01:00",
+   "orderNo": "0045127",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2015",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30057",
+   "receivedAt": "2026-03-11T08:01:00+01:00",
+   "orderNo": "0045123",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2009",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30058",
+   "receivedAt": "2026-03-12T13:19:00+01:00",
+   "orderNo": "0045116",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2015",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30059",
+   "receivedAt": "2026-03-16T12:21:00+01:00",
+   "orderNo": "0045128",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2001",
+     "quantity": 8.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30060",
+   "receivedAt": "2026-03-16T12:44:00+01:00",
+   "orderNo": "0045124",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2012",
+     "quantity": 12.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30061",
+   "receivedAt": "2026-03-16T14:03:00+01:00",
+   "orderNo": "0045125",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2011",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30062",
+   "receivedAt": "2026-03-17T08:23:00+01:00",
+   "orderNo": "0045123",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2009",
+     "quantity": 2.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30063",
+   "receivedAt": "2026-03-18T11:07:00+01:00",
+   "orderNo": "0045127",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2015",
+     "quantity": 2.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30064",
+   "receivedAt": "2026-03-18T11:22:00+01:00",
+   "orderNo": "0045120",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2013",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30065",
+   "receivedAt": "2026-03-19T07:01:00+01:00",
+   "orderNo": "0045131",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2010",
+     "quantity": 10.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30066",
+   "receivedAt": "2026-03-19T14:57:00+01:00",
+   "orderNo": "0045125",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2011",
+     "quantity": 8.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30067",
+   "receivedAt": "2026-03-20T14:30:00+01:00",
+   "orderNo": "0045133",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2014",
+     "quantity": 2.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30068",
+   "receivedAt": "2026-03-20T15:16:00+01:00",
+   "orderNo": "0045115",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2002",
+     "quantity": 5.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30069",
+   "receivedAt": "2026-03-20T17:49:00+01:00",
+   "orderNo": "0045120",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2013",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30070",
+   "receivedAt": "2026-03-23T08:56:00+01:00",
+   "orderNo": "0045134",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2005",
+     "quantity": 2233.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30071",
+   "receivedAt": "2026-03-23T10:55:00+01:00",
+   "orderNo": "0045130",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2001",
+     "quantity": 6.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30072",
+   "receivedAt": "2026-03-23T11:54:00+01:00",
+   "orderNo": "0045134",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2006",
+     "quantity": 6917.25,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30073",
+   "receivedAt": "2026-03-23T12:36:00+01:00",
+   "orderNo": "0045132",
+   "lines": [
+    {
+     "no": 20,
+     "material": "M-2003",
+     "quantity": 1566.5,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30074",
+   "receivedAt": "2026-03-23T14:55:00+01:00",
+   "orderNo": "0045127",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2015",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30075",
+   "receivedAt": "2026-03-23T16:03:00+01:00",
+   "orderNo": "0045124",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2012",
+     "quantity": 6.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30076",
+   "receivedAt": "2026-03-23T16:42:00+01:00",
+   "orderNo": "0045133",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2014",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30077",
+   "receivedAt": "2026-03-24T10:14:00+01:00",
+   "orderNo": "0045119",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2002",
+     "quantity": 11.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30078",
+   "receivedAt": "2026-03-24T12:19:00+01:00",
+   "orderNo": "0045132",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2003",
+     "quantity": 972.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30079",
+   "receivedAt": "2026-03-26T07:39:00+01:00",
+   "orderNo": "0045122",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2002",
+     "quantity": 11.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30080",
+   "receivedAt": "2026-03-26T17:07:00+01:00",
+   "orderNo": "0045129",
+   "lines": [
+    {
+     "no": 10,
+     "material": "M-2015",
+     "quantity": 3.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  }
+ ]
+}

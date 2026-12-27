@@ -1,0 +1,5 @@
+supplier_no,name,org_no,country,currency,payment_days,terms_since,risk_class,phone,exported_at
+S-1001,Polar Wireline AS,900100101,NO,NOK,30,2025-01-01,B,+47 55 01 10 00,2026-04-01T18:00:00Z
+S-1002,Fjordstål Mekaniske AS,900100202,NO,NOK,45,2026-03-30,A,+47 55 01 11 00,2026-04-01T18:00:00Z
+S-1003,Havbris Rigg og Løft AS,900100303,NO,NOK,45,2025-01-01,B,+47 55 01 12 00,2026-04-01T18:00:00Z
+S-1004,Kystlinje Logistikk AS,900100404,NO,NOK,14,2025-01-01,A,+47 55 01 13 00,2026-04-01T18:00:00Z

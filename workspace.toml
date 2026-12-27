@@ -3,10 +3,9 @@ name = "delta-forge-workspace"
 version = "1.0.0"
 author = "DeltaForge Team"
 description = """
-Enterprise pipeline cookbook: 25 self-contained projects demonstrating \
-medallion architecture (bronze/silver/gold), scheduled pipelines, incremental \
-and full loads, PII protection, and advanced DeltaForge features. Each project \
-targets a unique industry with production-grade complexity.
+Pipelines to read, run and take from. The folder estate is the data platform of \
+a made-up company, where every load is a FLOW. The folders local and cloud hold \
+fourteen smaller projects, one per industry.
 """
 
 [workspace.defaults]

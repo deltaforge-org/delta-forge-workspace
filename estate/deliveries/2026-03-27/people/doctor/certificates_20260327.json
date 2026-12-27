@@ -1,0 +1,667 @@
+{
+ "resourceType": "Bundle",
+ "id": "doctor-20260327",
+ "type": "collection",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0104",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0104"
+     }
+    ],
+    "name": [
+     {
+      "family": "Solheim",
+      "given": [
+       "Ingrid"
+      ]
+     }
+    ],
+    "birthDate": "1979-04-02"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0104",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2025-02-10T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0104"
+    },
+    "effectivePeriod": {
+     "start": "2025-02-10",
+     "end": "2027-02-10"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0117",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0117"
+     }
+    ],
+    "name": [
+     {
+      "family": "Ødegård",
+      "given": [
+       "Per"
+      ]
+     }
+    ],
+    "birthDate": "1971-11-23"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0117",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2025-02-10T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0117"
+    },
+    "effectivePeriod": {
+     "start": "2025-02-10",
+     "end": "2027-02-10"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0121",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0121"
+     }
+    ],
+    "name": [
+     {
+      "family": "Yusuf",
+      "given": [
+       "Amina"
+      ]
+     }
+    ],
+    "birthDate": "1988-07-15"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0121",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2025-02-10T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0121"
+    },
+    "effectivePeriod": {
+     "start": "2025-02-10",
+     "end": "2027-02-10"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0133",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0133"
+     }
+    ],
+    "name": [
+     {
+      "family": "Kvamme",
+      "given": [
+       "Jonas"
+      ]
+     }
+    ],
+    "birthDate": "1984-06-12"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0133",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2025-02-10T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0133"
+    },
+    "effectivePeriod": {
+     "start": "2025-02-10",
+     "end": "2027-02-10"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0140",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0140"
+     }
+    ],
+    "name": [
+     {
+      "family": "Brekke",
+      "given": [
+       "Silje"
+      ]
+     }
+    ],
+    "birthDate": "1992-01-30"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0140",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2025-02-10T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0140"
+    },
+    "effectivePeriod": {
+     "start": "2025-02-10",
+     "end": "2027-02-10"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0152",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0152"
+     }
+    ],
+    "name": [
+     {
+      "family": "Zieliński",
+      "given": [
+       "Tomasz"
+      ]
+     }
+    ],
+    "birthDate": "1980-09-08"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0152",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2024-03-20T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0152"
+    },
+    "effectivePeriod": {
+     "start": "2024-03-20",
+     "end": "2026-03-20"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0158",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0158"
+     }
+    ],
+    "name": [
+     {
+      "family": "Haugland",
+      "given": [
+       "Marte"
+      ]
+     }
+    ],
+    "birthDate": "1995-03-19"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0158",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2025-02-10T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0158"
+    },
+    "effectivePeriod": {
+     "start": "2025-02-10",
+     "end": "2027-02-10"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0163",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0163"
+     }
+    ],
+    "name": [
+     {
+      "family": "Tveit",
+      "given": [
+       "Olav"
+      ]
+     }
+    ],
+    "birthDate": "1966-12-05"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0163",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2024-04-16T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0163"
+    },
+    "effectivePeriod": {
+     "start": "2024-04-16",
+     "end": "2026-04-16"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0170",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0170"
+     }
+    ],
+    "name": [
+     {
+      "family": "Rahimi",
+      "given": [
+       "Farah"
+      ]
+     }
+    ],
+    "birthDate": "1990-10-27"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0170",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2025-02-10T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0170"
+    },
+    "effectivePeriod": {
+     "start": "2025-02-10",
+     "end": "2027-02-10"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0176",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0176"
+     }
+    ],
+    "name": [
+     {
+      "family": "Moen",
+      "given": [
+       "Eirik"
+      ]
+     }
+    ],
+    "birthDate": "1987-02-14"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0176",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2025-02-10T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0176"
+    },
+    "effectivePeriod": {
+     "start": "2025-02-10",
+     "end": "2027-02-10"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0181",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0181"
+     }
+    ],
+    "name": [
+     {
+      "family": "Aas",
+      "given": [
+       "Liv"
+      ]
+     }
+    ],
+    "birthDate": "1975-08-21"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0181",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2025-02-10T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0181"
+    },
+    "effectivePeriod": {
+     "start": "2025-02-10",
+     "end": "2027-02-10"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0188",
+    "identifier": [
+     {
+      "system": "https://nordhavet.example/person",
+      "value": "NH-0188"
+     }
+    ],
+    "name": [
+     {
+      "family": "Okafor",
+      "given": [
+       "David"
+      ]
+     }
+    ],
+    "birthDate": "1993-05-06"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0188",
+    "meta": {
+     "versionId": "1",
+     "lastUpdated": "2025-02-10T09:00:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0188"
+    },
+    "effectivePeriod": {
+     "start": "2025-02-10",
+     "end": "2027-02-10"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

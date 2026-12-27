@@ -1,0 +1,93 @@
+-- Start the story again from its first day.
+--
+-- BEFORE YOU RUN IT: empty the folder `outbox` and deliver 27 March again (the
+-- task "Deliver a day"). The script drops every table with its files, deletes
+-- what was taken over and what was sent, and takes the delivery over anew.
+-- After it, run the batch as on the first day.
+--
+-- Two things to know, here and in a platform of your own:
+--
+--   WITH FILES makes a flow forget. What a flow has loaded is kept with its
+--   table, so a table that is dropped with its files is loaded from the first
+--   file again. One dropped without them comes back as it was.
+--
+--   A copy has no table to drop. It remembers the files it copied and does not
+--   make a copy again because somebody deleted it. RELOAD = 'all' says that it
+--   should.
+
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.alarms WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.alarms_landing WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.alarms_metadata WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.alarms_proof WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.cabins WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.invoice_segments WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.lab_segments WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.logs WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.logs_header WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.logs_metadata WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.order_lines WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.production_volumes WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.sensor_readings WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.vibration WITH FILES;
+
+DROP DELTA TABLE IF EXISTS nordhavet.silver.courses WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.exchange_rates WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.goods_receipts WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.health_certificates WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.invoice_lines WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.invoices WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.lab_results WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.materials WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.patient_numbers WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.price_agreements WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.readings_of_a_weekend WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.trips WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.vibration_hourly WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.work_orders WITH FILES;
+
+DROP DELTA TABLE IF EXISTS nordhavet.gold.dim_crew WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.dim_date WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.dim_date_owner WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.dim_equipment WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.dim_supplier WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.dim_well WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.event_log WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.fact_production WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.fact_purchases WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.invoice_match WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.log_inventory WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.open_commitments WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.osdu_manifest WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.pump_health WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.trip_check WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.verdict_log WITH FILES;
+
+DROP DELTA TABLE IF EXISTS nordhavet.keys.crew WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.keys.equipment WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.keys.material WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.keys.supplier WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.keys.well WITH FILES;
+
+DROP DELTA TABLE IF EXISTS nordhavet.qc.logs_findings WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.qc.logs_review_findings WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.qc.rules_on_trial_findings WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.qc.sent_curves WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.qc.sent_payments WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.qc.sent_production WITH FILES;
+
+DROP FOLDER 'landing' IF EXISTS IN ZONE nh_files;
+DROP FOLDER 'sent' IF EXISTS IN ZONE nh_files;
+DROP FOLDER 'archive' IF EXISTS IN ZONE nh_files;
+
+-- The flow of pipelines/collect/collect_deliveries.sql with RELOAD added.
+FLOW deliveries
+  TYPE copy
+  SOURCE nh_partners PATH '.'
+  INTO nh_files PATH 'landing'
+  WITH (
+    RECURSIVE          = true,
+    PRESERVE_STRUCTURE = true,
+    OVERWRITE          = true,
+    THREADS            = 8,
+    RELOAD             = 'all'
+  );

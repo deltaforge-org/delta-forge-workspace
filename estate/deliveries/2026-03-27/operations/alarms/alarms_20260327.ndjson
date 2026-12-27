@@ -1,0 +1,10 @@
+{"alarmNo": 88121, "tag": "K-201", "raisedAt": "2026-03-27T01:54:37Z", "clearedAt": "2026-03-27T03:10:44Z", "priority": 1, "reading": {"value": "9.72", "limit": "10.0"}, "loop": "010", "text": "Surge margin low"}
+{"alarmNo": 88122, "tag": "P-301A", "raisedAt": "2026-03-27T03:14:56Z", "clearedAt": "2026-03-27T04:38:43Z", "priority": 2, "reading": {"value": "7.21", "limit": "7.1"}, "loop": "017", "text": "Vibration high"}
+{"alarmNo": 88123, "tag": "LT-3001", "raisedAt": "2026-03-27T06:07:29Z", "clearedAt": "2026-03-27T06:33:10Z", "priority": 2, "reading": {"value": "56.48", "limit": "54.0"}, "loop": "011", "text": "Level high"}
+{"alarmNo": 88124, "tag": "K-201", "raisedAt": "2026-03-27T06:13:48Z", "clearedAt": "2026-03-27T07:10:41Z", "priority": 1, "reading": {"value": "9.78", "limit": "10.0"}, "loop": "013", "text": "Surge margin low"}
+{"alarmNo": 88125, "tag": "P-301A", "raisedAt": "2026-03-27T07:19:03Z", "clearedAt": "2026-03-27T07:34:24Z", "priority": 2, "reading": {"value": "7.43", "limit": "7.1"}, "loop": "019", "text": "Vibration high"}
+{"alarmNo": 88126, "tag": "TT-1101", "raisedAt": "2026-03-27T08:29:22Z", "clearedAt": "2026-03-27T08:34:19Z", "priority": 3, "reading": {"value": "79.55", "limit": "79.0"}, "loop": "011", "text": "Temperature high"}
+{"alarmNo": 88127, "tag": "TT-1101", "raisedAt": "2026-03-27T09:09:38Z", "clearedAt": "2026-03-27T09:31:00Z", "priority": 3, "reading": {"value": "82.24", "limit": "79.0"}, "loop": "014", "text": "Temperature high"}
+{"alarmNo": 88128, "tag": "K-201", "raisedAt": "2026-03-27T11:46:27Z", "clearedAt": "2026-03-27T12:21:33Z", "priority": 1, "reading": {"value": "9.74", "limit": "10.0"}, "loop": "011", "text": "Surge margin low"}
+{"alarmNo": 88129, "tag": "PT-1102", "raisedAt": "2026-03-27T13:18:59Z", "clearedAt": "2026-03-27T13:37:01Z", "priority": 2, "reading": {"value": "166.52", "limit": "174.0"}, "loop": "024", "text": "Pressure low"}
+{"alarmNo": 88130, "tag": "P-301A", "raisedAt": "2026-03-27T16:01:32Z", "clearedAt": "2026-03-27T17:18:46Z", "priority": 2, "reading": {"value": "7.16", "limit": "7.1"}, "loop": "019", "text": "Vibration high"}

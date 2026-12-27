@@ -1,0 +1,4 @@
+day,file_name,rule_id,severity
+2026-03-30,NH-21_r2.las,nordhavet.density.stuck,warning
+2026-03-31,NH-21_r2.las,nordhavet.density.stuck,warning
+2026-04-01,NH-21_r2.las,nordhavet.density.stuck,warning

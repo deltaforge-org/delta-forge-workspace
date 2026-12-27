@@ -1,0 +1,55 @@
+day,person_no,name,position,company,base,birth_year,is_current
+2026-03-27,NH-0104,Ingrid Solheim,Offshore installation manager,Nordhavet,Bergen,1979,1
+2026-03-27,NH-0117,Per Ødegård,Maintenance supervisor,Nordhavet,Bergen,1971,1
+2026-03-27,NH-0121,Amina Yusuf,Process technician,Nordhavet,Bergen,1988,1
+2026-03-27,NH-0133,Jonas Kvamme,Process technician,Nordhavet,Stavanger,1984,1
+2026-03-27,NH-0140,Silje Brekke,Nurse,Nordhavet,Bergen,1992,1
+2026-03-27,NH-0152,Tomasz Zieliński,Mechanic,Vestpumpe,Stavanger,1980,1
+2026-03-27,NH-0158,Marte Haugland,Electrician,Bergtun,Bergen,1995,1
+2026-03-27,NH-0163,Olav Tveit,Crane operator,Havbris,Stavanger,1966,1
+2026-03-27,NH-0170,Farah Rahimi,Laboratory technician,Nordhavet,Bergen,1990,1
+2026-03-27,NH-0176,Eirik Moen,Wireline engineer,Polar Wireline,Stavanger,1987,1
+2026-03-27,NH-0181,Liv Aas,Cook,Nordhavet,Bergen,1975,1
+2026-03-27,NH-0188,David Okafor,Mechanic,Vestpumpe,Bergen,1993,1
+2026-03-30,NH-0104,Ingrid Solheim,Offshore installation manager,Nordhavet,Bergen,1979,1
+2026-03-30,NH-0117,Per Ødegård,Maintenance supervisor,Nordhavet,Bergen,1971,1
+2026-03-30,NH-0121,Amina Yusuf,Process technician,Nordhavet,Bergen,1988,0
+2026-03-30,NH-0121,Amina Yusuf,"Shift leader, process",Nordhavet,Bergen,1988,1
+2026-03-30,NH-0133,Jonas Kvamme,Process technician,Nordhavet,Stavanger,1984,1
+2026-03-30,NH-0140,Silje Brekke,Nurse,Nordhavet,Bergen,1992,1
+2026-03-30,NH-0152,Tomasz Zieliński,Mechanic,Vestpumpe,Stavanger,1980,1
+2026-03-30,NH-0158,Marte Haugland,Electrician,Bergtun,Bergen,1995,1
+2026-03-30,NH-0163,Olav Tveit,Crane operator,Havbris,Stavanger,1966,1
+2026-03-30,NH-0170,Farah Rahimi,Laboratory technician,Nordhavet,Bergen,1990,1
+2026-03-30,NH-0176,Eirik Moen,Wireline engineer,Polar Wireline,Stavanger,1987,1
+2026-03-30,NH-0181,Liv Aas,Cook,Nordhavet,Bergen,1975,1
+2026-03-30,NH-0188,David Okafor,Mechanic,Vestpumpe,Bergen,1993,1
+2026-03-31,NH-0104,Ingrid Solheim,Offshore installation manager,Nordhavet,Bergen,1979,1
+2026-03-31,NH-0117,Per Ødegård,Maintenance supervisor,Nordhavet,Bergen,1971,1
+2026-03-31,NH-0121,Amina Yusuf,Process technician,Nordhavet,Bergen,1988,0
+2026-03-31,NH-0121,Amina Yusuf,"Shift leader, process",Nordhavet,Bergen,1988,1
+2026-03-31,NH-0133,Jonas Kvamme,Process technician,Nordhavet,Stavanger,1984,1
+2026-03-31,NH-0140,Silje Brekke,Nurse,Nordhavet,Bergen,1992,1
+2026-03-31,NH-0152,Tomasz Zieliński,Mechanic,Vestpumpe,Stavanger,1980,1
+2026-03-31,NH-0158,Marte Haugland,Electrician,Bergtun,Bergen,1995,1
+2026-03-31,NH-0163,Olav Tveit,Crane operator,Havbris,Stavanger,1966,1
+2026-03-31,NH-0170,Farah Rahimi,Laboratory technician,Nordhavet,Bergen,1990,1
+2026-03-31,NH-0176,Eirik Moen,Wireline engineer,Polar Wireline,Stavanger,1987,1
+2026-03-31,NH-0181,Liv Aas,Cook,Nordhavet,Bergen,1975,0
+2026-03-31,NH-0188,David Okafor,Mechanic,Vestpumpe,Bergen,1993,1
+2026-03-31,NH-0194,Ida Nygård,Cook,Nordhavet,Bergen,1998,1
+2026-04-01,NH-0104,Ingrid Solheim,Offshore installation manager,Nordhavet,Bergen,1979,1
+2026-04-01,NH-0117,Per Ødegård,Maintenance supervisor,Nordhavet,Bergen,1971,1
+2026-04-01,NH-0121,Amina Yusuf,Process technician,Nordhavet,Bergen,1988,0
+2026-04-01,NH-0121,Amina Yusuf,"Shift leader, process",Nordhavet,Bergen,1988,1
+2026-04-01,NH-0133,Jonas Kvamme,Process technician,Nordhavet,Bergen,1984,1
+2026-04-01,NH-0133,Jonas Kvamme,Process technician,Nordhavet,Stavanger,1984,0
+2026-04-01,NH-0140,Silje Brekke,Nurse,Nordhavet,Bergen,1992,1
+2026-04-01,NH-0152,Tomasz Zieliński,Mechanic,Vestpumpe,Stavanger,1980,1
+2026-04-01,NH-0158,Marte Haugland,Electrician,Bergtun,Bergen,1995,1
+2026-04-01,NH-0163,Olav Tveit,Crane operator,Havbris,Stavanger,1966,1
+2026-04-01,NH-0170,Farah Rahimi,Laboratory technician,Nordhavet,Bergen,1990,1
+2026-04-01,NH-0176,Eirik Moen,Wireline engineer,Polar Wireline,Stavanger,1987,1
+2026-04-01,NH-0181,Liv Aas,Cook,Nordhavet,Bergen,1975,0
+2026-04-01,NH-0188,David Okafor,Mechanic,Vestpumpe,Bergen,1993,1
+2026-04-01,NH-0194,Ida Nygård,Cook,Nordhavet,Bergen,1998,1

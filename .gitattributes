@@ -1,0 +1,6 @@
+# The estate is the same text on every system.
+estate/** text=auto eol=lf
+
+# These files are what a partner's system wrote, to the byte: line ends included.
+estate/deliveries/** -text
+estate/tools/recorded/** -text

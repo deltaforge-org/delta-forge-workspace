@@ -1,0 +1,27 @@
+// What the gateway offshore writes: a file for every six hours, with one Batch.
+syntax = "proto3";
+
+package nordhavet.gateway;
+
+import "google/protobuf/timestamp.proto";
+
+message Batch {
+  string gateway = 1;                       // which gateway wrote the file
+  string platform = 2;
+  google.protobuf.Timestamp sent_at = 3;
+  repeated Reading readings = 4;
+}
+
+message Reading {
+  string tag = 1;                           // the instrument, as PT-1101
+  google.protobuf.Timestamp at = 2;
+  double value = 3;
+  Quality quality = 4;
+  string unit = 5;
+}
+
+enum Quality {
+  GOOD = 0;
+  UNCERTAIN = 1;
+  BAD = 2;                                  // the signal was lost; value is 0
+}

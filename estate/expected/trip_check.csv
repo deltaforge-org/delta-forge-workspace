@@ -1,0 +1,48 @@
+day,trip_no,person_no,departs_on,returns_on,position,verdict
+2026-03-27,T-2614,NH-0104,2026-04-01,2026-04-15,Offshore installation manager,cleared
+2026-03-27,T-2614,NH-0117,2026-04-01,2026-04-15,Maintenance supervisor,cleared
+2026-03-27,T-2614,NH-0121,2026-04-01,2026-04-15,Process technician,cleared
+2026-03-27,T-2614,NH-0140,2026-04-01,2026-04-15,Nurse,cleared
+2026-03-27,T-2614,NH-0170,2026-04-01,2026-04-15,Laboratory technician,cleared
+2026-03-27,T-2614,NH-0181,2026-04-01,2026-04-15,Cook,cleared
+2026-03-27,T-2615,NH-0133,2026-04-08,2026-04-22,Process technician,safety course runs out offshore
+2026-03-27,T-2615,NH-0152,2026-04-08,2026-04-22,Mechanic,health certificate has run out
+2026-03-27,T-2615,NH-0158,2026-04-08,2026-04-22,Electrician,must see the doctor
+2026-03-27,T-2615,NH-0163,2026-04-08,2026-04-22,Crane operator,health certificate runs out offshore
+2026-03-27,T-2615,NH-0176,2026-04-08,2026-04-22,Wireline engineer,cleared
+2026-03-27,T-2615,NH-0188,2026-04-08,2026-04-22,Mechanic,cleared
+2026-03-30,T-2614,NH-0104,2026-04-01,2026-04-15,Offshore installation manager,cleared
+2026-03-30,T-2614,NH-0117,2026-04-01,2026-04-15,Maintenance supervisor,cleared
+2026-03-30,T-2614,NH-0121,2026-04-01,2026-04-15,"Shift leader, process",cleared
+2026-03-30,T-2614,NH-0140,2026-04-01,2026-04-15,Nurse,cleared
+2026-03-30,T-2614,NH-0170,2026-04-01,2026-04-15,Laboratory technician,cleared
+2026-03-30,T-2614,NH-0181,2026-04-01,2026-04-15,Cook,cleared
+2026-03-30,T-2615,NH-0133,2026-04-08,2026-04-22,Process technician,safety course runs out offshore
+2026-03-30,T-2615,NH-0152,2026-04-08,2026-04-22,Mechanic,cleared
+2026-03-30,T-2615,NH-0158,2026-04-08,2026-04-22,Electrician,must see the doctor
+2026-03-30,T-2615,NH-0163,2026-04-08,2026-04-22,Crane operator,health certificate runs out offshore
+2026-03-30,T-2615,NH-0176,2026-04-08,2026-04-22,Wireline engineer,cleared
+2026-03-30,T-2615,NH-0188,2026-04-08,2026-04-22,Mechanic,must see the doctor
+2026-03-31,T-2614,NH-0104,2026-04-01,2026-04-15,Offshore installation manager,cleared
+2026-03-31,T-2614,NH-0117,2026-04-01,2026-04-15,Maintenance supervisor,cleared
+2026-03-31,T-2614,NH-0121,2026-04-01,2026-04-15,"Shift leader, process",cleared
+2026-03-31,T-2614,NH-0140,2026-04-01,2026-04-15,Nurse,cleared
+2026-03-31,T-2614,NH-0170,2026-04-01,2026-04-15,Laboratory technician,not fit
+2026-03-31,T-2614,NH-0194,2026-04-01,2026-04-15,Cook,cleared
+2026-03-31,T-2615,NH-0133,2026-04-08,2026-04-22,Process technician,safety course runs out offshore
+2026-03-31,T-2615,NH-0152,2026-04-08,2026-04-22,Mechanic,cleared
+2026-03-31,T-2615,NH-0158,2026-04-08,2026-04-22,Electrician,cleared
+2026-03-31,T-2615,NH-0163,2026-04-08,2026-04-22,Crane operator,health certificate runs out offshore
+2026-03-31,T-2615,NH-0176,2026-04-08,2026-04-22,Wireline engineer,cleared
+2026-03-31,T-2615,NH-0188,2026-04-08,2026-04-22,Mechanic,must see the doctor
+2026-04-01,T-2614,NH-0104,2026-04-01,2026-04-15,Offshore installation manager,cleared
+2026-04-01,T-2614,NH-0117,2026-04-01,2026-04-15,Maintenance supervisor,cleared
+2026-04-01,T-2614,NH-0121,2026-04-01,2026-04-15,"Shift leader, process",cleared
+2026-04-01,T-2614,NH-0140,2026-04-01,2026-04-15,Nurse,cleared
+2026-04-01,T-2614,NH-0194,2026-04-01,2026-04-15,Cook,cleared
+2026-04-01,T-2615,NH-0133,2026-04-08,2026-04-22,Process technician,cleared
+2026-04-01,T-2615,NH-0152,2026-04-08,2026-04-22,Mechanic,cleared
+2026-04-01,T-2615,NH-0158,2026-04-08,2026-04-22,Electrician,cleared
+2026-04-01,T-2615,NH-0163,2026-04-08,2026-04-22,Crane operator,health certificate runs out offshore
+2026-04-01,T-2615,NH-0176,2026-04-08,2026-04-22,Wireline engineer,cleared
+2026-04-01,T-2615,NH-0188,2026-04-08,2026-04-22,Mechanic,must see the doctor

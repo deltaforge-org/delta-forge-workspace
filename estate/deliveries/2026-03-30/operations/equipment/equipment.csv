@@ -1,0 +1,11 @@
+tag,description,area,maker,installed,drawing
+PT-1101,"Wellhead pressure, NH-21",WELLHEAD,Hanse Messtechnik,2014-07-01,"ISB-A-PT-1101"
+PT-1102,"Wellhead pressure, NH-22",WELLHEAD,Hanse Messtechnik,2014-07-01,"ISB-A-PT-1102"
+TT-1101,"Wellhead temperature, NH-21",WELLHEAD,Hanse Messtechnik,2014-07-01,"ISB-A-TT-1101"
+FT-2001,"Oil flow after separator",PROCESS,Hanse Messtechnik,2014-07-01,"ISB-A-FT-2001"
+LT-3001,"Level in the first stage separator",PROCESS,Hanse Messtechnik,2014-07-01,"ISB-A-LT-3001"
+P-301A,"Export pump A, 6\" discharge",PROCESS,Vestpumpe,2014-08-18,"ISB-A-P-301A"
+P-301B,"Export pump B, 6\" discharge",PROCESS,Vestpumpe,2014-08-18,"ISB-A-P-301B"
+P-410,"Fire water pump, diesel",UTILITY,Vestpumpe,2014-09-02,"ISB-A-P-410"
+K-201,"Gas compressor, first stage",PROCESS,Norrøna,2015-01-20,"ISB-A-K-201"
+V-3001,"First stage

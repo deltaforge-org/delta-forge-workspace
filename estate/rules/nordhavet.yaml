@@ -1,0 +1,97 @@
+# What Nordhavet requires of a log, beside what the LAS standard does. Run by
+# pipelines/wells/well_logs.sql, and on a desktop with:
+#   ssqc check landing/wells/logs --rules rules
+pack: nordhavet
+title: Logs delivered to Nordhavet Energy
+formats: [las]
+
+parameters:
+  kb_tolerance:
+    default: 0.5
+    description: How far the kelly bushing may be from the well register, in metres
+  max_gamma:
+    default: 200
+    description: The highest gamma ray reading that is believed, in GAPI
+
+vocabularies:
+  curves: [DEPT, GR, RHOB, NPHI]
+
+datasets:
+  wells:
+    file: masters/wells.csv
+    description: The well register, one row a well
+    key: UWI
+
+lookups:
+  well:
+    dataset: wells
+    description: A log's well by its UWI, else by its name in its field. A plugged well is not one
+    find_by:
+      - UWI = $header.well.UWI
+      - WELL_NAME = $header.well.WELL and FIELD = $header.well.FLD
+    where: STATUS != "PLUGGED"
+    ignore_separators: true
+
+rules:
+  - id: nordhavet.well.known
+    title: The well is an active well of the well register
+    severity: error
+    category: business
+    dimension: consistency
+    remediation: Correct the UWI, or have the well added to rules/masters/wells.csv
+    check: { kind: lookup_found, lookup: well }
+
+  - id: nordhavet.well.elevation
+    title: The kelly bushing is where the well register has it
+    description: Every depth in the log is measured from it, so a wrong one moves the whole log
+    severity: error
+    category: business
+    dimension: accuracy
+    remediation: Write the elevation the log was measured from as EKB, or have the register corrected
+    check:
+      kind: assert
+      that: 'abs(metres($header.parameter.EKB, $unit.parameter.EKB) - $lookup.well.KB_M) <= $param.kb_tolerance'
+
+  - id: nordhavet.well.depth
+    title: The log stops above the well's total depth
+    severity: error
+    category: business
+    dimension: consistency
+    remediation: Check STOP against the last depth logged, and the register's total depth against the drilling report
+    check:
+      kind: assert
+      that: 'metres($header.well.STOP, $unit.well.STOP) <= $lookup.well.TD_M'
+
+  - id: nordhavet.curves.required
+    title: The log has gamma ray and bulk density
+    severity: error
+    category: data
+    dimension: completeness
+    remediation: Deliver the run again with both curves
+    check: { kind: column_present, columns: [GR, RHOB] }
+
+  - id: nordhavet.curves.known
+    title: Every curve is one we have a use for
+    severity: warning
+    category: data
+    dimension: conformity
+    remediation: Leave the curve out, or ask us to add it to the list
+    check: { kind: columns_allowed, vocabulary: curves }
+
+  - id: nordhavet.gamma.believable
+    title: The gamma ray is within what a formation gives
+    severity: warning
+    category: data
+    dimension: accuracy
+    remediation: Look at the depths named. A spike is replaced by the null value
+    check: { kind: value_range, columns: [GR], min: 0, max: '${max_gamma}' }
+
+  # Being tried out: it runs only where STATUS asks for rules in development.
+  - id: nordhavet.density.stuck
+    title: The density does not stand still
+    severity: warning
+    status: development
+    category: data
+    dimension: accuracy
+    remediation: Look at the depths named. Where the tool stood still, write the null value
+    check: { kind: flat_run, columns: [RHOB], max_run: 20 }

@@ -1,0 +1,49 @@
+day,tag,description,area,maker,installed,drawing
+2026-03-27,FT-2001,Oil flow after separator,PROCESS,Hanse Messtechnik,2014-07-01,ISB-A-FT-2001
+2026-03-27,K-201,"Gas compressor, first stage",PROCESS,Norrøna,2015-01-20,ISB-A-K-201
+2026-03-27,LT-3001,Level in the first stage separator,PROCESS,Hanse Messtechnik,2014-07-01,ISB-A-LT-3001
+2026-03-27,P-301A,"Export pump A, 6"" discharge",PROCESS,Vestpumpe,2014-08-18,ISB-A-P-301A
+2026-03-27,P-301B,"Export pump B, 6"" discharge",PROCESS,Vestpumpe,2014-08-18,ISB-A-P-301B
+2026-03-27,P-410,"Fire water pump, diesel",UTILITY,Vestpumpe,2014-09-02,ISB-A-P-410
+2026-03-27,PT-1101,"Wellhead pressure, NH-21",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-PT-1101
+2026-03-27,PT-1102,"Wellhead pressure, NH-22",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-PT-1102
+2026-03-27,TT-1101,"Wellhead temperature, NH-21",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-TT-1101
+2026-03-27,V-3001,First stage separator,PROCESS,Fjordstål,2014-06-11,ISB-A-V-3001
+2026-03-27,XV-1101,"Wing valve NH-21, 5 1/8""",WELLHEAD,Clydeside,2014-10-05,ISB-A-XV-1101
+2026-03-27,XV-1102,"Wing valve NH-22, 5 1/8""",WELLHEAD,Clydeside,2015-03-14,ISB-A-XV-1102
+2026-03-30,FT-2001,Oil flow after separator,PROCESS,Hanse Messtechnik,2014-07-01,ISB-A-FT-2001
+2026-03-30,K-201,"Gas compressor, first stage",PROCESS,Norrøna,2015-01-20,ISB-A-K-201
+2026-03-30,LT-3001,Level in the first stage separator,PROCESS,Hanse Messtechnik,2014-07-01,ISB-A-LT-3001
+2026-03-30,P-301A,"Export pump A, 6"" discharge",PROCESS,Vestpumpe,2014-08-18,ISB-A-P-301A
+2026-03-30,P-301B,"Export pump B, 6"" discharge",PROCESS,Vestpumpe,2014-08-18,ISB-A-P-301B
+2026-03-30,P-410,"Fire water pump, diesel",UTILITY,Vestpumpe,2014-09-02,ISB-A-P-410
+2026-03-30,PT-1101,"Wellhead pressure, NH-21",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-PT-1101
+2026-03-30,PT-1102,"Wellhead pressure, NH-22",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-PT-1102
+2026-03-30,TT-1101,"Wellhead temperature, NH-21",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-TT-1101
+2026-03-30,V-3001,First stage separator,PROCESS,Fjordstål,2014-06-11,ISB-A-V-3001
+2026-03-30,XV-1101,"Wing valve NH-21, 5 1/8""",WELLHEAD,Clydeside,2014-10-05,ISB-A-XV-1101
+2026-03-30,XV-1102,"Wing valve NH-22, 5 1/8""",WELLHEAD,Clydeside,2015-03-14,ISB-A-XV-1102
+2026-03-31,FT-2001,Oil flow after separator,PROCESS,Hanse Messtechnik,2014-07-01,ISB-A-FT-2001
+2026-03-31,K-201,"Gas compressor, first stage, rebuilt",PROCESS,Norrøna,2015-01-20,ISB-A-K-201
+2026-03-31,LT-3001,Level in the first stage separator,PROCESS,Hanse Messtechnik,2014-07-01,ISB-A-LT-3001
+2026-03-31,P-301A,"Export pump A, 6"" discharge",PROCESS,Vestpumpe,2014-08-18,ISB-A-P-301A
+2026-03-31,P-301B,"Export pump B, 6"" discharge",PROCESS,Vestpumpe,2014-08-18,ISB-A-P-301B
+2026-03-31,P-410,"Fire water pump, diesel",UTILITY,Vestpumpe,2014-09-02,ISB-A-P-410
+2026-03-31,P-411,"Fire water pump, electric",UTILITY,Vestpumpe,2026-03-30,ISB-A-P-411
+2026-03-31,PT-1101,"Wellhead pressure, NH-21",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-PT-1101
+2026-03-31,PT-1102,"Wellhead pressure, NH-22",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-PT-1102
+2026-03-31,TT-1101,"Wellhead temperature, NH-21",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-TT-1101
+2026-03-31,V-3001,First stage separator,PROCESS,Fjordstål,2014-06-11,ISB-A-V-3001
+2026-03-31,XV-1101,"Wing valve NH-21, 5 1/8""",WELLHEAD,Clydeside,2014-10-05,ISB-A-XV-1101
+2026-04-01,FT-2001,Oil flow after separator,PROCESS,Hanse Messtechnik,2014-07-01,ISB-A-FT-2001
+2026-04-01,K-201,"Gas compressor, first stage, rebuilt",PROCESS,Norrøna,2015-01-20,ISB-A-K-201
+2026-04-01,LT-3001,Level in the first stage separator,PROCESS,Hanse Messtechnik,2014-07-01,ISB-A-LT-3001
+2026-04-01,P-301A,"Export pump A, 6"" discharge",PROCESS,Vestpumpe,2014-08-18,ISB-A-P-301A
+2026-04-01,P-301B,"Export pump B, 6"" discharge",PROCESS,Vestpumpe,2014-08-18,ISB-A-P-301B
+2026-04-01,P-410,"Fire water pump, diesel",UTILITY,Vestpumpe,2014-09-02,ISB-A-P-410
+2026-04-01,P-411,"Fire water pump, electric",UTILITY,Vestpumpe,2026-03-30,ISB-A-P-411
+2026-04-01,PT-1101,"Wellhead pressure, NH-21",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-PT-1101
+2026-04-01,PT-1102,"Wellhead pressure, NH-22",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-PT-1102
+2026-04-01,TT-1101,"Wellhead temperature, NH-21",WELLHEAD,Hanse Messtechnik,2014-07-01,ISB-A-TT-1101
+2026-04-01,V-3001,First stage separator,PROCESS,Fjordstål,2014-06-11,ISB-A-V-3001
+2026-04-01,XV-1101,"Wing valve NH-21, 5 1/8""",WELLHEAD,Clydeside,2014-10-05,ISB-A-XV-1101

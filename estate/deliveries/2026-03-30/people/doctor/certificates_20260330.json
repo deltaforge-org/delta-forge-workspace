@@ -1,0 +1,41 @@
+{
+ "resourceType": "Bundle",
+ "id": "doctor-20260330",
+ "type": "collection",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "hc-0152",
+    "meta": {
+     "versionId": "2",
+     "lastUpdated": "2026-03-30T08:20:00Z"
+    },
+    "status": "final",
+    "code": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "offshore-health-certificate"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/p-0152"
+    },
+    "effectivePeriod": {
+     "start": "2026-03-30",
+     "end": "2028-03-30"
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "system": "https://nordhavet.example/codes",
+       "code": "fit"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

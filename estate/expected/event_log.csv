@@ -1,0 +1,200 @@
+day,kind,event_no,tag,happened_at,what,still_on
+2026-03-27,alarm,88121,K-201,2026-03-27T01:54:37Z,Surge margin low,false
+2026-03-27,alarm,88122,P-301A,2026-03-27T03:14:56Z,Vibration high,false
+2026-03-27,alarm,88123,LT-3001,2026-03-27T06:07:29Z,Level high,false
+2026-03-27,alarm,88124,K-201,2026-03-27T06:13:48Z,Surge margin low,false
+2026-03-27,alarm,88125,P-301A,2026-03-27T07:19:03Z,Vibration high,false
+2026-03-27,alarm,88126,TT-1101,2026-03-27T08:29:22Z,Temperature high,false
+2026-03-27,alarm,88127,TT-1101,2026-03-27T09:09:38Z,Temperature high,false
+2026-03-27,alarm,88128,K-201,2026-03-27T11:46:27Z,Surge margin low,false
+2026-03-27,alarm,88129,PT-1102,2026-03-27T13:18:59Z,Pressure low,false
+2026-03-27,alarm,88130,P-301A,2026-03-27T16:01:32Z,Vibration high,false
+2026-03-27,work order,260012,K-201,2026-01-14T00:00:00Z,Rebuild of first stage,true
+2026-03-27,work order,260031,PT-1102,2026-02-23T00:00:00Z,Calibration,true
+2026-03-27,work order,260035,XV-1101,2026-03-02T00:00:00Z,Leak test of wing valve,true
+2026-03-27,work order,260038,P-301A,2026-03-09T00:00:00Z,Change of mechanical seal,false
+2026-03-27,work order,260040,LT-3001,2026-03-19T00:00:00Z,Calibration,true
+2026-03-30,alarm,88121,K-201,2026-03-27T01:54:37Z,Surge margin low,false
+2026-03-30,alarm,88122,P-301A,2026-03-27T03:14:56Z,Vibration high,false
+2026-03-30,alarm,88123,LT-3001,2026-03-27T06:07:29Z,Level high,false
+2026-03-30,alarm,88124,K-201,2026-03-27T06:13:48Z,Surge margin low,false
+2026-03-30,alarm,88125,P-301A,2026-03-27T07:19:03Z,Vibration high,false
+2026-03-30,alarm,88126,TT-1101,2026-03-27T08:29:22Z,Temperature high,false
+2026-03-30,alarm,88127,TT-1101,2026-03-27T09:09:38Z,Temperature high,false
+2026-03-30,alarm,88128,K-201,2026-03-27T11:46:27Z,Surge margin low,false
+2026-03-30,alarm,88129,PT-1102,2026-03-27T13:18:59Z,Pressure low,false
+2026-03-30,alarm,88130,P-301A,2026-03-27T16:01:32Z,Vibration high,false
+2026-03-30,alarm,88131,PT-1102,2026-03-28T02:07:11Z,Pressure low,false
+2026-03-30,alarm,88132,P-301B,2026-03-28T02:11:03Z,Vibration high,false
+2026-03-30,alarm,88133,K-201,2026-03-28T06:28:59Z,Surge margin low,false
+2026-03-30,alarm,88134,TT-1101,2026-03-28T08:15:37Z,Temperature high,false
+2026-03-30,alarm,88135,LT-3001,2026-03-28T08:35:46Z,Level high,true
+2026-03-30,alarm,88136,PT-1102,2026-03-28T08:44:09Z,Pressure low,false
+2026-03-30,alarm,88137,PT-1101,2026-03-28T11:24:30Z,Pressure high,false
+2026-03-30,alarm,88138,TT-1101,2026-03-28T12:34:44Z,Temperature high,false
+2026-03-30,alarm,88139,LT-3001,2026-03-28T13:06:47Z,Level high,false
+2026-03-30,alarm,88140,LT-3001,2026-03-28T14:16:07Z,Level high,false
+2026-03-30,alarm,88141,K-201,2026-03-28T15:09:05Z,Surge margin low,true
+2026-03-30,alarm,88142,PT-1102,2026-03-28T15:37:27Z,Pressure low,false
+2026-03-30,alarm,88143,P-301A,2026-03-28T17:06:07Z,Vibration high,false
+2026-03-30,alarm,88144,LT-3001,2026-03-29T01:19:59Z,Level high,false
+2026-03-30,alarm,88145,P-301A,2026-03-29T03:30:36Z,Vibration high,false
+2026-03-30,alarm,88146,PT-1101,2026-03-29T05:44:19Z,Pressure high,true
+2026-03-30,alarm,88147,PT-1101,2026-03-29T06:12:37Z,Pressure high,false
+2026-03-30,alarm,88148,P-301B,2026-03-29T07:07:05Z,Vibration high,false
+2026-03-30,alarm,88149,PT-1102,2026-03-29T08:44:04Z,Pressure low,false
+2026-03-30,alarm,88150,LT-3001,2026-03-29T11:03:58Z,Level high,false
+2026-03-30,alarm,88151,LT-3001,2026-03-29T13:43:46Z,Level high,false
+2026-03-30,alarm,88152,PT-1101,2026-03-29T14:17:42Z,Pressure high,false
+2026-03-30,alarm,88153,PT-1101,2026-03-29T16:30:45Z,Pressure high,false
+2026-03-30,alarm,88154,P-301A,2026-03-29T17:17:38Z,Vibration high,false
+2026-03-30,alarm,88155,K-201,2026-03-30T00:03:19Z,Surge margin low,false
+2026-03-30,alarm,88156,PT-1101,2026-03-30T00:37:59Z,Pressure high,false
+2026-03-30,alarm,88157,PT-1101,2026-03-30T01:34:00Z,Pressure high,true
+2026-03-30,alarm,88158,P-301B,2026-03-30T02:25:21Z,Vibration high,false
+2026-03-30,alarm,88159,P-301A,2026-03-30T06:34:06Z,Vibration high,false
+2026-03-30,alarm,88160,P-301A,2026-03-30T07:28:20Z,Vibration high,false
+2026-03-30,alarm,88161,P-301A,2026-03-30T08:34:24Z,Vibration high,false
+2026-03-30,alarm,88162,P-301B,2026-03-30T09:16:10Z,Vibration high,false
+2026-03-30,alarm,88163,K-201,2026-03-30T12:36:33Z,Surge margin low,false
+2026-03-30,alarm,88164,PT-1101,2026-03-30T13:58:53Z,Pressure high,true
+2026-03-30,alarm,88165,P-301A,2026-03-30T15:56:51Z,Vibration high,false
+2026-03-30,work order,260012,K-201,2026-01-14T00:00:00Z,Rebuild of first stage,true
+2026-03-30,work order,260031,PT-1102,2026-02-23T00:00:00Z,Calibration,true
+2026-03-30,work order,260035,XV-1101,2026-03-02T00:00:00Z,Leak test of wing valve,false
+2026-03-30,work order,260038,P-301A,2026-03-09T00:00:00Z,Change of mechanical seal,false
+2026-03-30,work order,260040,LT-3001,2026-03-19T00:00:00Z,Calibration,true
+2026-03-30,work order,260043,P-410,2026-03-30T00:00:00Z,Yearly test,true
+2026-03-31,alarm,88121,K-201,2026-03-27T01:54:37Z,Surge margin low,false
+2026-03-31,alarm,88122,P-301A,2026-03-27T03:14:56Z,Vibration high,false
+2026-03-31,alarm,88123,LT-3001,2026-03-27T06:07:29Z,Level high,false
+2026-03-31,alarm,88124,K-201,2026-03-27T06:13:48Z,Surge margin low,false
+2026-03-31,alarm,88125,P-301A,2026-03-27T07:19:03Z,Vibration high,false
+2026-03-31,alarm,88126,TT-1101,2026-03-27T08:29:22Z,Temperature high,false
+2026-03-31,alarm,88127,TT-1101,2026-03-27T09:09:38Z,Temperature high,false
+2026-03-31,alarm,88128,K-201,2026-03-27T11:46:27Z,Surge margin low,false
+2026-03-31,alarm,88129,PT-1102,2026-03-27T13:18:59Z,Pressure low,false
+2026-03-31,alarm,88130,P-301A,2026-03-27T16:01:32Z,Vibration high,false
+2026-03-31,alarm,88131,PT-1102,2026-03-28T02:07:11Z,Pressure low,false
+2026-03-31,alarm,88132,P-301B,2026-03-28T02:11:03Z,Vibration high,false
+2026-03-31,alarm,88133,K-201,2026-03-28T06:28:59Z,Surge margin low,false
+2026-03-31,alarm,88134,TT-1101,2026-03-28T08:15:37Z,Temperature high,false
+2026-03-31,alarm,88135,LT-3001,2026-03-28T08:35:46Z,Level high,true
+2026-03-31,alarm,88136,PT-1102,2026-03-28T08:44:09Z,Pressure low,false
+2026-03-31,alarm,88137,PT-1101,2026-03-28T11:24:30Z,Pressure high,false
+2026-03-31,alarm,88138,TT-1101,2026-03-28T12:34:44Z,Temperature high,false
+2026-03-31,alarm,88139,LT-3001,2026-03-28T13:06:47Z,Level high,false
+2026-03-31,alarm,88140,LT-3001,2026-03-28T14:16:07Z,Level high,false
+2026-03-31,alarm,88141,K-201,2026-03-28T15:09:05Z,Surge margin low,true
+2026-03-31,alarm,88142,PT-1102,2026-03-28T15:37:27Z,Pressure low,false
+2026-03-31,alarm,88143,P-301A,2026-03-28T17:06:07Z,Vibration high,false
+2026-03-31,alarm,88144,LT-3001,2026-03-29T01:19:59Z,Level high,false
+2026-03-31,alarm,88145,P-301A,2026-03-29T03:30:36Z,Vibration high,false
+2026-03-31,alarm,88146,PT-1101,2026-03-29T05:44:19Z,Pressure high,true
+2026-03-31,alarm,88147,PT-1101,2026-03-29T06:12:37Z,Pressure high,false
+2026-03-31,alarm,88148,P-301B,2026-03-29T07:07:05Z,Vibration high,false
+2026-03-31,alarm,88149,PT-1102,2026-03-29T08:44:04Z,Pressure low,false
+2026-03-31,alarm,88150,LT-3001,2026-03-29T11:03:58Z,Level high,false
+2026-03-31,alarm,88151,LT-3001,2026-03-29T13:43:46Z,Level high,false
+2026-03-31,alarm,88152,PT-1101,2026-03-29T14:17:42Z,Pressure high,false
+2026-03-31,alarm,88153,PT-1101,2026-03-29T16:30:45Z,Pressure high,false
+2026-03-31,alarm,88154,P-301A,2026-03-29T17:17:38Z,Vibration high,false
+2026-03-31,alarm,88155,K-201,2026-03-30T00:03:19Z,Surge margin low,false
+2026-03-31,alarm,88156,PT-1101,2026-03-30T00:37:59Z,Pressure high,false
+2026-03-31,alarm,88157,PT-1101,2026-03-30T01:34:00Z,Pressure high,true
+2026-03-31,alarm,88158,P-301B,2026-03-30T02:25:21Z,Vibration high,false
+2026-03-31,alarm,88159,P-301A,2026-03-30T06:34:06Z,Vibration high,false
+2026-03-31,alarm,88160,P-301A,2026-03-30T07:28:20Z,Vibration high,false
+2026-03-31,alarm,88161,P-301A,2026-03-30T08:34:24Z,Vibration high,false
+2026-03-31,alarm,88162,P-301B,2026-03-30T09:16:10Z,Vibration high,false
+2026-03-31,alarm,88163,K-201,2026-03-30T12:36:33Z,Surge margin low,false
+2026-03-31,alarm,88164,PT-1101,2026-03-30T13:58:53Z,Pressure high,true
+2026-03-31,alarm,88165,P-301A,2026-03-30T15:56:51Z,Vibration high,false
+2026-03-31,alarm,88166,P-301A,2026-03-31T00:52:17Z,Vibration high,false
+2026-03-31,alarm,88167,P-301B,2026-03-31T01:25:30Z,Vibration high,false
+2026-03-31,alarm,88168,LT-3001,2026-03-31T04:01:26Z,Level high,false
+2026-03-31,alarm,88169,K-201,2026-03-31T05:08:17Z,Surge margin low,false
+2026-03-31,alarm,88171,PT-1102,2026-03-31T07:47:41Z,Pressure low,false
+2026-03-31,alarm,88172,K-201,2026-03-31T08:40:15Z,Surge margin low,true
+2026-03-31,alarm,88173,P-301B,2026-03-31T09:51:05Z,Vibration high,false
+2026-03-31,alarm,88174,LT-3001,2026-03-31T09:59:00Z,Level high,false
+2026-03-31,alarm,88175,P-301B,2026-03-31T11:06:59Z,Vibration high,false
+2026-03-31,alarm,88176,P-301B,2026-03-31T12:55:43Z,Vibration high,false
+2026-03-31,work order,260012,K-201,2026-01-14T00:00:00Z,Rebuild of first stage,true
+2026-03-31,work order,260031,PT-1102,2026-02-23T00:00:00Z,Calibration,true
+2026-03-31,work order,260035,XV-1101,2026-03-02T00:00:00Z,Leak test of wing valve,false
+2026-03-31,work order,260038,P-301A,2026-03-09T00:00:00Z,Change of mechanical seal,false
+2026-03-31,work order,260043,P-410,2026-03-30T00:00:00Z,Yearly test,true
+2026-04-01,alarm,88121,K-201,2026-03-27T01:54:37Z,Surge margin low,false
+2026-04-01,alarm,88122,P-301A,2026-03-27T03:14:56Z,Vibration high,false
+2026-04-01,alarm,88123,LT-3001,2026-03-27T06:07:29Z,Level high,false
+2026-04-01,alarm,88124,K-201,2026-03-27T06:13:48Z,Surge margin low,false
+2026-04-01,alarm,88125,P-301A,2026-03-27T07:19:03Z,Vibration high,false
+2026-04-01,alarm,88126,TT-1101,2026-03-27T08:29:22Z,Temperature high,false
+2026-04-01,alarm,88127,TT-1101,2026-03-27T09:09:38Z,Temperature high,false
+2026-04-01,alarm,88128,K-201,2026-03-27T11:46:27Z,Surge margin low,false
+2026-04-01,alarm,88129,PT-1102,2026-03-27T13:18:59Z,Pressure low,false
+2026-04-01,alarm,88130,P-301A,2026-03-27T16:01:32Z,Vibration high,false
+2026-04-01,alarm,88131,PT-1102,2026-03-28T02:07:11Z,Pressure low,false
+2026-04-01,alarm,88132,P-301B,2026-03-28T02:11:03Z,Vibration high,false
+2026-04-01,alarm,88133,K-201,2026-03-28T06:28:59Z,Surge margin low,false
+2026-04-01,alarm,88134,TT-1101,2026-03-28T08:15:37Z,Temperature high,false
+2026-04-01,alarm,88135,LT-3001,2026-03-28T08:35:46Z,Level high,true
+2026-04-01,alarm,88136,PT-1102,2026-03-28T08:44:09Z,Pressure low,false
+2026-04-01,alarm,88137,PT-1101,2026-03-28T11:24:30Z,Pressure high,false
+2026-04-01,alarm,88138,TT-1101,2026-03-28T12:34:44Z,Temperature high,false
+2026-04-01,alarm,88139,LT-3001,2026-03-28T13:06:47Z,Level high,false
+2026-04-01,alarm,88140,LT-3001,2026-03-28T14:16:07Z,Level high,false
+2026-04-01,alarm,88141,K-201,2026-03-28T15:09:05Z,Surge margin low,true
+2026-04-01,alarm,88142,PT-1102,2026-03-28T15:37:27Z,Pressure low,false
+2026-04-01,alarm,88143,P-301A,2026-03-28T17:06:07Z,Vibration high,false
+2026-04-01,alarm,88144,LT-3001,2026-03-29T01:19:59Z,Level high,false
+2026-04-01,alarm,88145,P-301A,2026-03-29T03:30:36Z,Vibration high,false
+2026-04-01,alarm,88146,PT-1101,2026-03-29T05:44:19Z,Pressure high,true
+2026-04-01,alarm,88147,PT-1101,2026-03-29T06:12:37Z,Pressure high,false
+2026-04-01,alarm,88148,P-301B,2026-03-29T07:07:05Z,Vibration high,false
+2026-04-01,alarm,88149,PT-1102,2026-03-29T08:44:04Z,Pressure low,false
+2026-04-01,alarm,88150,LT-3001,2026-03-29T11:03:58Z,Level high,false
+2026-04-01,alarm,88151,LT-3001,2026-03-29T13:43:46Z,Level high,false
+2026-04-01,alarm,88152,PT-1101,2026-03-29T14:17:42Z,Pressure high,false
+2026-04-01,alarm,88153,PT-1101,2026-03-29T16:30:45Z,Pressure high,false
+2026-04-01,alarm,88154,P-301A,2026-03-29T17:17:38Z,Vibration high,false
+2026-04-01,alarm,88155,K-201,2026-03-30T00:03:19Z,Surge margin low,false
+2026-04-01,alarm,88156,PT-1101,2026-03-30T00:37:59Z,Pressure high,false
+2026-04-01,alarm,88157,PT-1101,2026-03-30T01:34:00Z,Pressure high,true
+2026-04-01,alarm,88158,P-301B,2026-03-30T02:25:21Z,Vibration high,false
+2026-04-01,alarm,88159,P-301A,2026-03-30T06:34:06Z,Vibration high,false
+2026-04-01,alarm,88160,P-301A,2026-03-30T07:28:20Z,Vibration high,false
+2026-04-01,alarm,88161,P-301A,2026-03-30T08:34:24Z,Vibration high,false
+2026-04-01,alarm,88162,P-301B,2026-03-30T09:16:10Z,Vibration high,false
+2026-04-01,alarm,88163,K-201,2026-03-30T12:36:33Z,Surge margin low,false
+2026-04-01,alarm,88164,PT-1101,2026-03-30T13:58:53Z,Pressure high,true
+2026-04-01,alarm,88165,P-301A,2026-03-30T15:56:51Z,Vibration high,false
+2026-04-01,alarm,88166,P-301A,2026-03-31T00:52:17Z,Vibration high,false
+2026-04-01,alarm,88167,P-301B,2026-03-31T01:25:30Z,Vibration high,false
+2026-04-01,alarm,88168,LT-3001,2026-03-31T04:01:26Z,Level high,false
+2026-04-01,alarm,88169,K-201,2026-03-31T05:08:17Z,Surge margin low,false
+2026-04-01,alarm,88171,PT-1102,2026-03-31T07:47:41Z,Pressure low,false
+2026-04-01,alarm,88172,K-201,2026-03-31T08:40:15Z,Surge margin low,true
+2026-04-01,alarm,88173,P-301B,2026-03-31T09:51:05Z,Vibration high,false
+2026-04-01,alarm,88174,LT-3001,2026-03-31T09:59:00Z,Level high,false
+2026-04-01,alarm,88175,P-301B,2026-03-31T11:06:59Z,Vibration high,false
+2026-04-01,alarm,88176,P-301B,2026-03-31T12:55:43Z,Vibration high,false
+2026-04-01,alarm,88177,LT-3001,2026-04-01T00:24:43Z,Level high,false
+2026-04-01,alarm,88178,LT-3001,2026-04-01T00:55:16Z,Level high,false
+2026-04-01,alarm,88179,P-301A,2026-04-01T02:05:13Z,Vibration high,true
+2026-04-01,alarm,88180,P-301A,2026-04-01T05:01:05Z,Vibration high,false
+2026-04-01,alarm,88181,PT-1101,2026-04-01T05:06:21Z,Pressure high,false
+2026-04-01,alarm,88182,TT-1101,2026-04-01T05:09:10Z,Temperature high,false
+2026-04-01,alarm,88183,PT-1102,2026-04-01T05:40:49Z,Pressure low,false
+2026-04-01,alarm,88184,PT-1102,2026-04-01T05:56:24Z,Pressure low,true
+2026-04-01,alarm,88185,TT-1101,2026-04-01T09:04:15Z,Temperature high,true
+2026-04-01,alarm,88186,PT-1101,2026-04-01T09:42:41Z,Pressure high,false
+2026-04-01,alarm,88187,P-301A,2026-04-01T10:46:17Z,Vibration high,false
+2026-04-01,alarm,88188,TT-1101,2026-04-01T12:04:45Z,Temperature high,false
+2026-04-01,alarm,88189,K-201,2026-04-01T14:43:55Z,Surge margin low,false
+2026-04-01,work order,260012,K-201,2026-01-14T00:00:00Z,Rebuild of first stage,true
+2026-04-01,work order,260031,PT-1102,2026-02-23T00:00:00Z,Calibration,true
+2026-04-01,work order,260035,XV-1101,2026-03-02T00:00:00Z,Leak test of wing valve,false
+2026-04-01,work order,260038,P-301A,2026-03-09T00:00:00Z,Change of mechanical seal,false
+2026-04-01,work order,260044,P-301B,2026-04-01T00:00:00Z,"Vibration, find the cause",true

@@ -4,12 +4,23 @@
 _delta_log/
 *.checkpoint
 
+# The files the made-up partners of the estate deliver are part of the example
+!estate/deliveries/**/*.parquet
+
+# What appears when the estate runs
+estate/outbox/
+estate/landing/
+estate/sent/
+estate/archive/
+__pycache__/
+
 # OS files
 .DS_Store
 Thumbs.db
 
-# Editor files
+# Editor files, except what helps to read and try the estate
 .vscode/
+!estate/.vscode/
 .idea/
 *.swp
 *.swo

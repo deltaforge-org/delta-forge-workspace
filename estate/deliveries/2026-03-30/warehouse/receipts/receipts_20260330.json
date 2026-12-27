@@ -1,0 +1,41 @@
+{
+ "warehouse": {
+  "code": "QUAY4",
+  "name": "Quay 4, Tananger"
+ },
+ "sentAt": "2026-03-30T18:30:00+02:00",
+ "receipts": [
+  {
+   "receiptNo": "GR-30081",
+   "receivedAt": "2026-03-30T10:31:00+02:00",
+   "orderNo": "0045133",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2014",
+     "quantity": 1.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  },
+  {
+   "receiptNo": "GR-30082",
+   "receivedAt": "2026-03-30T15:32:00+02:00",
+   "orderNo": "0045134",
+   "lines": [
+    {
+     "no": 30,
+     "material": "M-2005",
+     "quantity": 558.0,
+     "inspection": {
+      "passed": true,
+      "remark": null
+     }
+    }
+   ]
+  }
+ ]
+}

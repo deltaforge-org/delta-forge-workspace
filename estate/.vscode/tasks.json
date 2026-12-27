@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Deliver a day",
+      "detail": "Copy the files the partners delivered on a day into estate/outbox, over those of the days before",
+      "type": "shell",
+      "command": "mkdir -p outbox && cp -R deliveries/${input:day}/. outbox/",
+      "windows": {
+        "command": "xcopy deliveries\\${input:day} outbox /E /I /Y"
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "day",
+      "type": "pickString",
+      "description": "Which day's files should the partners deliver? Take the days in order.",
+      "options": ["2026-03-27", "2026-03-30", "2026-03-31", "2026-04-01"],
+      "default": "2026-03-27"
+    }
+  ]
+}
