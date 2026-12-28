@@ -10,6 +10,11 @@
 --
 -- LOOKBACK reads the last 100 alarms again: one that was still on yesterday may
 -- have been cleared since.
+--
+-- People ask this table about one piece of equipment, and about a period.
+-- CLUSTER BY keeps the rows of a tag together, in order of time, so that such a
+-- question reads few of the files. The flow that makes the table says it. The
+-- second flow writes to the table as it is.
 
 PIPELINE event_log
   DESCRIPTION 'Alarms and work orders of each piece of equipment, in order of time'
@@ -44,6 +49,7 @@ FLOW alarm_events
   SOURCE nordhavet.silver.v_alarm_events
   INTO nordhavet.gold.event_log
   KEYS (kind, event_no)
+  CLUSTER BY (tag, happened_at)
   WITH (
     INCREMENTAL_COLUMNS = 'event_no',
     INCREMENTAL_SCOPE   = 'kind = ''alarm''',

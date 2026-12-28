@@ -39,7 +39,7 @@ makes, and what to look for day by day.
 
 You need a DeltaForge installation you can sign in to, and its command line. The
 version has to be newer than 1.8.0, which has no `TYPE sql`, no `TYPE calendar`,
-no `DELETE_WHEN` and no `DATASETS`.
+no `DELETE_WHEN`, no `DATASETS`, and no `PARTITIONED BY` or `CLUSTER BY` in a flow.
 
 1. **Say where you cloned it.** Write your folder in the place of
    `C:/nordhavet/estate` in [setup/1_zones.sql](setup/1_zones.sql).
@@ -159,6 +159,8 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | Two sources in one table | [trips](pipelines/people/trips.sql), [event_log](pipelines/operations/event_log.sql) |
 | One source in several tables | [recordings](pipelines/wells/recordings.sql), [ground](pipelines/ground/ground.sql) |
 | Rows that stay when their source has been replaced | [oil_in_place](pipelines/reservoir/oil_in_place.sql) |
+| A large table with a part for each day | [sensor_readings](pipelines/operations/sensor_readings.sql) |
+| A large table that is asked about one thing at a time | [event_log](pipelines/operations/event_log.sql) |
 
 **By what is worked out**
 
@@ -204,8 +206,8 @@ engineer can read it, and change it, without knowing how a table is loaded.
 
 **When a person has to step in**, see [runbook](runbook): let in a held file, load
 files again, take a file out, hold a table to its source, write the checks that a
-table holds what its files hold, try a load without writing, or start again from
-the first day.
+table holds what its files hold, try a load without writing, lay a table out
+another way, or start again from the first day.
 
 ## What is in each folder
 

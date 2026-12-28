@@ -80,6 +80,7 @@ def sensor_readings(day):
                                 "gateway": dict(message)[1].decode(),
                                 "tag": reading[1].decode(),
                                 "read_at": said(instant(reading[2])),
+                                "read_on": instant(reading[2]).date(),
                                 "value": struct.unpack("<d", reading[3])[0],
                                 "unit": reading[5].decode(),
                                 "quality": ["GOOD", "UNCERTAIN", "BAD"][reading.get(4, 0)],

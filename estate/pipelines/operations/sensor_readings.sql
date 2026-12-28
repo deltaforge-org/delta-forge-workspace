@@ -10,6 +10,13 @@
 -- there, its rows go too. That is how a day of a badly calibrated instrument is
 -- taken out: delete its files from landing and run this again.
 --
+-- PARTITIONED BY gives each day a folder of its own in the table. read_on is not
+-- in the files: COLUMNS works it out from read_at. A day that is taken out is
+-- then a whole folder, and no other day is written again. A gateway with some
+-- thousand instruments sends millions of readings a day, and a part should be
+-- that large. For a small table, leave the line out. For one that is asked by
+-- instrument, use CLUSTER BY, as event_log.sql does.
+--
 -- What to look for, day by day:
 --   30 March  the maker's test bench writes to the same place. PATH_MASK leaves
 --             it out
@@ -28,6 +35,8 @@ FLOW sensor_readings
   TYPE protobuf
   SOURCE nh_files PATH 'landing/operations/gateway'
   INTO nordhavet.bronze.sensor_readings
+  COLUMNS (read_on DATE AS CAST(read_at AS DATE) VIRTUAL)
+  PARTITIONED BY (read_on)
   WITH (
     SCHEMA_PATH       = 'schemas/gateway.proto',        -- below the zone's root
     MESSAGE_NAME      = 'nordhavet.gateway.Batch',

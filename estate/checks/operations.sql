@@ -24,6 +24,7 @@ FLOW expected_sensor_readings
     gateway STRING,
     tag STRING,
     read_at TIMESTAMP,
+    read_on DATE,
     value DOUBLE,
     unit STRING,
     quality STRING
@@ -32,12 +33,12 @@ FLOW expected_sensor_readings
 
 ASSERT ERROR ROW_COUNT = 0
 WITH must_have AS (
-  SELECT gateway, tag, read_at, value, unit, quality
+  SELECT gateway, tag, read_at, read_on, value, unit, quality
   FROM nordhavet.expected.sensor_readings
   WHERE day = $day
 ),
 has AS (
-  SELECT gateway, tag, read_at, value, unit, quality
+  SELECT gateway, tag, read_at, read_on, value, unit, quality
   FROM nordhavet.bronze.sensor_readings
 )
 SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
