@@ -39,7 +39,8 @@ makes, and what to look for day by day.
 
 You need a DeltaForge installation you can sign in to, and its command line. The
 version has to be newer than 1.8.0, which has no `TYPE sql`, no `TYPE calendar`,
-no `DELETE_WHEN`, no `DATASETS`, and no `PARTITIONED BY` or `CLUSTER BY` in a flow.
+no `DELETE_WHEN`, no `DATASETS`, and no `PARTITIONED BY`, `CLUSTER BY`, `COMMENT`,
+`NOT NULL` or `TBLPROPERTIES` in a flow.
 
 1. **Say where you cloned it.** Write your folder in the place of
    `C:/nordhavet/estate` in [setup/1_zones.sql](setup/1_zones.sql).
@@ -161,6 +162,7 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | Rows that stay when their source has been replaced | [oil_in_place](pipelines/reservoir/oil_in_place.sql) |
 | A large table with a part for each day | [sensor_readings](pipelines/operations/sensor_readings.sql) |
 | A large table that is asked about one thing at a time | [event_log](pipelines/operations/event_log.sql) |
+| A table that says what it holds, and takes no row without its number | [wells](pipelines/wells/wells.sql) |
 
 **By what is worked out**
 
