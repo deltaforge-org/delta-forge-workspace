@@ -3,8 +3,9 @@ made of, worked out by the same models, in the files they must be in."""
 
 import datetime as dt
 
-from expected_operations import fact_production
+from expected_operations import fact_production, hired_items
 from expected_wells import logs
+from reading import DAYS
 
 
 def folders(*from_the_end):
@@ -36,6 +37,22 @@ def sent_production(day):
             end = min(start + dt.timedelta(days=6), last)
             kept = ("well_no", "production_day", "oil_sm3", "gas_sm3", "water_sm3", "hours_on")
             yield {"file_name": f"production_{start}-{end}.csv", **{name: row[name] for name in kept}}
+
+
+def sent_hired_items(day):
+    """What the base was told of the hired items until a day: every evening what
+    the items on hire differ in from the evening before. One that went back is
+    told with what was last said of it."""
+    told = {}
+    for evening in (each for each in DAYS if each <= day):
+        now = {row["item_no"]: row for row in hired_items(evening) if not row.pop("is_gone")}
+        for number, row in now.items():
+            if told.get(number) != row:
+                yield {**row, "change": "update" if number in told else "insert"}
+        for number, row in told.items():
+            if number not in now:
+                yield {**row, "change": "delete"}
+        told = now
 
 
 def sent_curves(day):
@@ -76,6 +93,17 @@ FLOW sent_production
     hours_on       DECIMAL(4,1)
   )
   WITH (MODE = 'mirror', FILE_PATTERN = 'production_*.csv');
+
+-- Every file of changes there is, each read once.
+FLOW sent_hired_items
+  TYPE csv
+  SOURCE nh_files PATH 'sent/base'
+  INTO nordhavet.qc.sent_hired_items
+  COLUMNS (
+    day_rate   DECIMAL(10,2),
+    changed_at TIMESTAMP
+  )
+  WITH (FILE_PATTERN = 'hired_items_*.csv');
 
 FLOW sent_curves
   TYPE parquet

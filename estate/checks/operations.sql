@@ -205,6 +205,106 @@ SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT
 UNION ALL
 SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
 
+-- nordhavet.gold.hired_items_known
+FLOW expected_hired_items_known
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.hired_items_known
+  COLUMNS (
+    day DATE,
+    item_no STRING,
+    description STRING,
+    supplier_no STRING,
+    location STRING,
+    day_rate DECIMAL(10,2),
+    began_at TIMESTAMP,
+    ended_at TIMESTAMP,
+    is_current INT,
+    known_since TIMESTAMP,
+    known_until TIMESTAMP
+  )
+  WITH (FILE_PATTERN = 'hired_items_known.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT item_no, description, supplier_no, location, day_rate, began_at, ended_at, is_current, known_since, known_until
+  FROM nordhavet.expected.hired_items_known
+  WHERE day = $day
+),
+has AS (
+  SELECT item_no, description, supplier_no, location, day_rate, df_valid_from AS began_at, CASE WHEN year(df_valid_to) < 9999 THEN df_valid_to END AS ended_at, df_is_current AS is_current, known_from AS known_since, CASE WHEN year(known_to) < 9999 THEN known_to END AS known_until
+  FROM nordhavet.gold.hired_items_known
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
+-- nordhavet.silver.work_permits
+FLOW expected_work_permits
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.work_permits
+  COLUMNS (
+    day DATE,
+    permit_no STRING,
+    area STRING,
+    job STRING,
+    people INT,
+    valid_from TIMESTAMP,
+    valid_to TIMESTAMP,
+    status STRING,
+    changed_at TIMESTAMP,
+    is_gone BOOLEAN
+  )
+  WITH (FILE_PATTERN = 'work_permits.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT permit_no, area, job, people, valid_from, valid_to, status, changed_at, is_gone
+  FROM nordhavet.expected.work_permits
+  WHERE day = $day
+),
+has AS (
+  SELECT permit_no, area, job, people, valid_from, valid_to, status, changed_at, df_deleted_at IS NOT NULL AS is_gone
+  FROM nordhavet.silver.work_permits
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
+-- nordhavet.silver.work_permits_dropped
+FLOW expected_work_permits_dropped
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.work_permits_dropped
+  COLUMNS (
+    day DATE,
+    permit_no STRING,
+    area STRING,
+    job STRING,
+    people INT,
+    valid_from TIMESTAMP,
+    valid_to TIMESTAMP,
+    status STRING,
+    changed_at TIMESTAMP,
+    dropped_by STRING
+  )
+  WITH (FILE_PATTERN = 'work_permits_dropped.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT permit_no, area, job, people, valid_from, valid_to, status, changed_at, dropped_by
+  FROM nordhavet.expected.work_permits_dropped
+  WHERE day = $day
+),
+has AS (
+  SELECT permit_no, area, job, people, valid_from, valid_to, status, changed_at, df_dropped_by AS dropped_by
+  FROM nordhavet.silver.work_permits_dropped
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
 -- nordhavet.silver.spare_parts
 FLOW expected_spare_parts
   TYPE csv

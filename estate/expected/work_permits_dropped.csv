@@ -1,0 +1,5 @@
+day,permit_no,area,job,people,valid_from,valid_to,status,changed_at,dropped_by
+2026-03-27,PTW-1044,Boat landing,Paint the ladder,2,2026-03-30T07:00:00Z,2026-03-29T15:00:00Z,REQUESTED,2026-03-27T10:30:00Z,ends_after_it_begins
+2026-03-30,PTW-1044,Boat landing,Paint the ladder,2,2026-03-30T07:00:00Z,2026-03-29T15:00:00Z,REQUESTED,2026-03-27T10:30:00Z,ends_after_it_begins
+2026-03-31,PTW-1044,Boat landing,Paint the ladder,2,2026-03-30T07:00:00Z,2026-03-29T15:00:00Z,REQUESTED,2026-03-27T10:30:00Z,ends_after_it_begins
+2026-04-01,PTW-1044,Boat landing,Paint the ladder,2,2026-03-30T07:00:00Z,2026-03-29T15:00:00Z,REQUESTED,2026-03-27T10:30:00Z,ends_after_it_begins

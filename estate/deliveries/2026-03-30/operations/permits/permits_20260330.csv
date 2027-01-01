@@ -1,0 +1,6 @@
+op,permit_no,platform,area,job,people,valid_from,valid_to,status,changed_at
+U,PTW-1042,Isbre A,,,,,,CLOSED,2026-03-27T14:50:00Z
+U,PTW-1041,Isbre A,,,,,,CLOSED,2026-03-27T17:40:00Z
+U,PTW-1044,Isbre A,Boat landing,Paint the ladder,2,2026-03-30T07:00:00Z,2026-03-30T15:00:00Z,APPROVED,2026-03-30T06:30:00Z
+U,PTW-1043,Isbre A,,,,,,ACTIVE,2026-03-30T08:02:00Z
+I,PTW-1045,Isbre A,Process,Change the seal of pump B,3,2026-03-31T06:00:00Z,2026-04-01T18:00:00Z,APPROVED,2026-03-30T13:00:00Z

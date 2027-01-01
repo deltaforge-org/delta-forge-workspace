@@ -444,6 +444,8 @@ def type_of(column, value):
         return "BOOLEAN" if isinstance(value, bool) else "INT"
     if isinstance(value, int) or column == "payment_days":
         return "INT"
+    if isinstance(value, dt.datetime):
+        return "TIMESTAMP"
     if isinstance(value, dt.date):
         return "DATE"
     return "STRING"
@@ -487,6 +489,7 @@ CHECKS = {
             },
         ),
         ("nordhavet.qc.sent_production", deliver.sent_production, "", {"file_name": "df_file_name"}),
+        ("nordhavet.qc.sent_hired_items", deliver.sent_hired_items, "", {}),
         (
             "nordhavet.qc.sent_curves",
             deliver.sent_curves,
@@ -508,6 +511,8 @@ def text_of(value):
         return ""
     if isinstance(value, bool):
         return "true" if value else "false"
+    if isinstance(value, dt.datetime):
+        return value.strftime("%Y-%m-%dT%H:%M:%SZ")
     return str(value)
 
 

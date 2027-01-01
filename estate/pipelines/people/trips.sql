@@ -12,10 +12,14 @@
 -- a row came from. The platform's lists therefore have a table of their own, and
 -- a table flow brings the two columns over.
 --
+-- Of the visitors we keep nothing. The rule our_people leaves their rows out where
+-- the list is read, and KEEP_DROPPED = false says that they are counted and not
+-- put aside: rows left out would otherwise be in nordhavet.bronze.cabins_dropped.
+--
 -- What to look for, day by day:
 --   27 March  the cabins are those of the people who are out there now, on a trip
 --             that is in no plan any more: no row gets one
---   30 March  14 cabins come and 12 rows get one
+--   30 March  14 cabins come, two of them for visitors, and 12 rows get one
 --   31 March  the new cook takes the trip of the one who left
 --   1 April   one is off sick and off the plan
 
@@ -44,7 +48,11 @@ FLOW cabins
     cabin    STRING,
     lifeboat INT
   )
-  WITH (FILE_PATTERN = 'cabins_*.csv');
+  CONSTRAINT our_people EXPECT (person_no LIKE 'NH-%') ON VIOLATION DROP ROW
+  WITH (
+    FILE_PATTERN = 'cabins_*.csv',
+    KEEP_DROPPED = false
+  );
 
 FLOW trip_cabins
   TYPE table

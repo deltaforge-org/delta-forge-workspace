@@ -5,7 +5,7 @@
 -- what was taken over and what was sent, and takes the delivery over anew.
 -- After it, run the batch as on the first day.
 --
--- Two things to know, here and in a platform of your own:
+-- Three things to know, here and in a platform of your own:
 --
 --   WITH FILES makes a flow forget. What a flow has loaded is kept with its
 --   table, so a table that is dropped with its files is loaded from the first
@@ -14,6 +14,11 @@
 --   A copy has no table to drop. It remembers the files it copied and does not
 --   make a copy again because somebody deleted it. RELOAD = 'all' says that it
 --   should.
+--
+--   An export of changes remembers how far it sent its table, and a table that is
+--   made anew is another one. The next run does not guess what its receiver has: it
+--   stops and says so. Let the batch run, and then run hired_items_to_base by
+--   itself with "Full load", which sends every item once more.
 
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.alarms WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.alarms_landing WITH FILES;
@@ -38,6 +43,7 @@ DROP DELTA TABLE IF EXISTS nordhavet.bronze.logs WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.logs_header WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.logs_metadata WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.order_lines WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.permit_changes WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.production_volumes WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.recording_remarks WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.recording_remarks_metadata WITH FILES;
@@ -71,6 +77,8 @@ DROP DELTA TABLE IF EXISTS nordhavet.silver.spare_parts WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.silver.trips WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.silver.vibration_hourly WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.silver.work_orders WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.work_permits WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.silver.work_permits_dropped WITH FILES;
 
 DROP DELTA TABLE IF EXISTS nordhavet.gold.closest_approach WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.gold.dim_crew WITH FILES;
@@ -85,6 +93,7 @@ DROP DELTA TABLE IF EXISTS nordhavet.gold.fact_purchases WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.gold.forecast_check WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.gold.ground_strength WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.gold.hired_items_history WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.gold.hired_items_known WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.gold.invoice_match WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.gold.line_check WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.gold.log_check WITH FILES;
@@ -112,6 +121,7 @@ DROP DELTA TABLE IF EXISTS nordhavet.qc.logs_findings WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.qc.logs_review_findings WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.qc.rules_on_trial_findings WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.qc.sent_curves WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.qc.sent_hired_items WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.qc.sent_payments WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.qc.sent_production WITH FILES;
 

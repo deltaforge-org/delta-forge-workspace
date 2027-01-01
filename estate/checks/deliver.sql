@@ -46,6 +46,17 @@ FLOW sent_production
   )
   WITH (MODE = 'mirror', FILE_PATTERN = 'production_*.csv');
 
+-- Every file of changes there is, each read once.
+FLOW sent_hired_items
+  TYPE csv
+  SOURCE nh_files PATH 'sent/base'
+  INTO nordhavet.qc.sent_hired_items
+  COLUMNS (
+    day_rate   DECIMAL(10,2),
+    changed_at TIMESTAMP
+  )
+  WITH (FILE_PATTERN = 'hired_items_*.csv');
+
 FLOW sent_curves
   TYPE parquet
   SOURCE nh_files PATH 'sent/osdu/logs'
@@ -111,6 +122,37 @@ WITH must_have AS (
 has AS (
   SELECT df_file_name AS file_name, well_no, production_day, oil_sm3, gas_sm3, water_sm3, hours_on
   FROM nordhavet.qc.sent_production
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
+-- nordhavet.qc.sent_hired_items
+FLOW expected_sent_hired_items
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.sent_hired_items
+  COLUMNS (
+    day DATE,
+    item_no STRING,
+    description STRING,
+    supplier_no STRING,
+    location STRING,
+    day_rate DECIMAL(10,2),
+    changed_at TIMESTAMP,
+    change STRING
+  )
+  WITH (FILE_PATTERN = 'sent_hired_items.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT item_no, description, supplier_no, location, day_rate, changed_at, change
+  FROM nordhavet.expected.sent_hired_items
+  WHERE day = $day
+),
+has AS (
+  SELECT item_no, description, supplier_no, location, day_rate, changed_at, change
+  FROM nordhavet.qc.sent_hired_items
 )
 SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
 UNION ALL

@@ -39,8 +39,10 @@ makes, and what to look for day by day.
 
 You need a DeltaForge installation you can sign in to, and its command line. The
 version has to be newer than 1.8.0, which has no `TYPE sql`, no `TYPE calendar`,
-no `DELETE_WHEN`, no `DATASETS`, and no `PARTITIONED BY`, `CLUSTER BY`, `COMMENT`,
-`NOT NULL` or `TBLPROPERTIES` in a flow.
+no `DELETE_WHEN`, `TRUNCATE_WHEN` or `IGNORE_NULLS`, no `DATASETS`, `REFRESH` or
+`SOURCE_CHANGES`, and no
+`PARTITIONED BY`, `CLUSTER BY`, `COMMENT`, `NOT NULL`, `TBLPROPERTIES` or
+`CONSTRAINT` in a flow.
 
 1. **Say where you cloned it.** Write your folder in the place of
    `C:/nordhavet/estate` in [setup/1_zones.sql](setup/1_zones.sql).
@@ -56,7 +58,9 @@ no `DELETE_WHEN`, no `DATASETS`, and no `PARTITIONED BY`, `CLUSTER BY`, `COMMENT
 3. **Import the pipelines.** In the app, open **Workspaces**, add this repository
    (or a fork of your own), choose **Scan**, and import the files below
    `estate/pipelines` and `estate/checks`. Leave the ones in `runbook` out: a
-   person runs those, one at a time.
+   person runs those, one at a time. The folder `sftp` needs an SFTP server of
+   yours and the folder `database` a PostgreSQL: the first file of each says how
+   to set it up.
 
 4. **Deliver the first day.** The task **Deliver a day** in VS Code
    (*Terminal, Run Task*) copies a day's files into `outbox`, as the partners would.
@@ -90,6 +94,11 @@ no `DELETE_WHEN`, no `DATASETS`, and no `PARTITIONED BY`, `CLUSTER BY`, `COMMENT
 7. **Deliver the next day** and go on from step 5. Run the batch twice on the same
    day as well: the second run changes nothing.
 
+8. **Let it run by itself.** [pipelines/nordhavet.sql](pipelines/nordhavet.sql) has two
+   schedules, both `INACTIVE`: one by the clock, every working day at 20:00, and one
+   that starts when a file of work permits arrives. Make the second `ACTIVE`, scan the
+   repository, deliver a day, and look at the runs a minute later.
+
 ## The four days
 
 Take them in order: 27, 30 and 31 March and 1 April 2026.
@@ -99,9 +108,9 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | Day | What happens | Where |
 | --- | --- | --- |
 | Fri 27 March | Everything is loaded for the first time. A well log gives the wrong height for its rig and is held | all, `wells/well_logs` |
-| Mon 30 March | A quantity reads `1O`, with the letter O: the order file is held. The equipment register is cut in the middle of a value: held. A sensor's test bench writes to the wrong folder and is left out. An invoice is sent twice and counted once. Pump B begins to shake. A hired lift goes back to its owner. A spare part comes aboard and is used before Monday | `purchasing/orders`, `operations/equipment`, `operations/sensor_readings`, `purchasing/supplier_invoices`, `operations/pump_health`, `operations/hired_items`, `operations/spare_parts` |
-| Tue 31 March | The order file comes corrected and is loaded. Two sources have a new column, and their tables get it. A supplier is gone and a new one comes. A file of readings and one of invoices are cut: held. A log comes of a well nobody has registered: held. A scanner that had no network sends what it read on Saturday, after Monday's changes. Sunday's list of the store room turns up after Monday's | `purchasing/orders`, `operations/alarms`, `purchasing/suppliers`, `operations/sensor_readings`, `wells/well_logs`, `operations/hired_items`, `operations/spare_parts` |
-| Wed 1 April | The cut files come whole. An old order file is corrected: one price changes and one line goes, and nothing else is touched. The supplier register is cut to a third, and nobody is taken out for it. New prices apply. The allocation system sends a column nobody told us of: held, since those numbers go to the authorities | `purchasing/fact_purchases`, `purchasing/suppliers`, `purchasing/price_agreements`, `operations/production_volumes` |
+| Mon 30 March | A quantity reads `1O`, with the letter O: the order file is held. The equipment register is cut in the middle of a value: held. A sensor's test bench writes to the wrong folder and is left out. An invoice is sent twice and counted once. Pump B begins to shake. A hired lift goes back to its owner. A spare part comes aboard and is used before Monday. A work permit that ended before it began comes right | `purchasing/orders`, `operations/equipment`, `operations/sensor_readings`, `purchasing/supplier_invoices`, `operations/pump_health`, `operations/hired_items`, `operations/spare_parts`, `operations/work_permits` |
+| Tue 31 March | The order file comes corrected and is loaded. Two sources have a new column, and their tables get it. A supplier is gone and a new one comes. A file of readings and one of invoices are cut: held. A log comes of a well nobody has registered: held. A scanner that had no network sends what it read on Saturday, after Monday's changes. Sunday's list of the store room turns up after Monday's. Another platform's work permits lie among ours: held | `purchasing/orders`, `operations/alarms`, `purchasing/suppliers`, `operations/sensor_readings`, `wells/well_logs`, `operations/hired_items`, `operations/spare_parts`, `operations/work_permits` |
+| Wed 1 April | The cut files come whole. An old order file is corrected: one price changes and one line goes, and nothing else is touched. The supplier register is cut to a third, and nobody is taken out for it. New prices apply. The allocation system sends a column nobody told us of: held, since those numbers go to the authorities. The quarter is over, and the register of work permits begins anew | `purchasing/fact_purchases`, `purchasing/suppliers`, `purchasing/price_agreements`, `operations/production_volumes`, `operations/work_permits` |
 
 **In the ground**
 
@@ -136,6 +145,8 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | A map with areas (shapefile, zipped) | [licences](pipelines/licences/licences.sql) |
 | Ground investigations (AGS4) | [ground](pipelines/ground/ground.sql) |
 | An API | [exchange_rates](pipelines/finance/exchange_rates.sql) |
+| CSV on an SFTP server | [water_samples](sftp/water_samples.sql), which needs a server of yours and is not in the daily batch |
+| A database | [stock_moves](database/stock_moves.sql), which needs a PostgreSQL of yours and is not in the daily batch |
 | A table, a view | [fact_purchases](pipelines/purchasing/fact_purchases.sql), [vibration_hourly](pipelines/operations/vibration_hourly.sql), [event_log](pipelines/operations/event_log.sql) |
 | Nothing, the engine makes it | [calendar](pipelines/finance/calendar.sql), [owner_calendar](pipelines/finance/owner_calendar.sql) |
 
@@ -149,13 +160,18 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | Every row that was ever different | [verdict_log](pipelines/purchasing/verdict_log.sql) |
 | Every earlier version of a row | [suppliers](pipelines/purchasing/suppliers.sql), [crew](pipelines/people/crew.sql) |
 | A source that sends only its changes, deletes among them | [hired_items](pipelines/operations/hired_items.sql) |
+| A source that sends only the values that changed | [work_permits](pipelines/operations/work_permits.sql) |
+| A database that says itself which rows changed or were deleted | [stock_moves](database/stock_moves.sql) |
+| A source that says when it was emptied | [work_permits](pipelines/operations/work_permits.sql) |
 | A source that sends all of it every day, where the newest list says what is gone | [spare_parts](pipelines/operations/spare_parts.sql) |
 | A history dated by when something happened, not by when it was loaded | [hired_items](pipelines/operations/hired_items.sql) |
+| A history that also keeps what was known before a correction | [hired_items](pipelines/operations/hired_items.sql) |
 | What is gone to be marked | [materials](pipelines/purchasing/materials.sql), [work_orders](pipelines/operations/work_orders.sql) |
 | The newest file to replace all before it | [price_agreements](pipelines/purchasing/price_agreements.sql) |
 | The table to follow its folder, deletions too | [sensor_readings](pipelines/operations/sensor_readings.sql) |
 | The whole table replaced | [open_commitments](pipelines/purchasing/open_commitments.sql) |
 | One day replaced, the others kept | [pump_health](pipelines/operations/pump_health.sql) |
+| Only what a change reaches worked out again | [log_inventory](pipelines/wells/log_inventory.sql) |
 | Number keys that facts and dimensions share | [suppliers](pipelines/purchasing/suppliers.sql), [fact_purchases](pipelines/purchasing/fact_purchases.sql) |
 | Two sources in one table | [trips](pipelines/people/trips.sql), [event_log](pipelines/operations/event_log.sql) |
 | One source in several tables | [recordings](pipelines/wells/recordings.sql), [ground](pipelines/ground/ground.sql) |
@@ -193,8 +209,9 @@ engineer can read it, and change it, without knowing how a table is loaded.
 | A change that comes after a newer one | [hired_items](pipelines/operations/hired_items.sql) |
 | A list that comes after a newer one | [spare_parts](pipelines/operations/spare_parts.sql) |
 | A file that breaks a rule of the business | [well_logs](pipelines/wells/well_logs.sql), [ground](pipelines/ground/ground.sql) |
+| A row that cannot be right | [work_permits](pipelines/operations/work_permits.sql) leaves it out and keeps it aside, and holds a file of another platform |
 | Two files that are right by themselves and do not agree | [log_check](pipelines/wells/log_check.sql), [line_check](pipelines/seismic/line_check.sql) |
-| Personal data that must not be loaded | [crew](pipelines/people/crew.sql), [health_certificates](pipelines/people/health_certificates.sql), [lab_results](pipelines/people/lab_results.sql) |
+| Personal data that must not be loaded | [crew](pipelines/people/crew.sql), [health_certificates](pipelines/people/health_certificates.sql), [lab_results](pipelines/people/lab_results.sql), and whole rows in [trips](pipelines/people/trips.sql) |
 
 **By what goes out**
 
@@ -203,10 +220,12 @@ engineer can read it, and change it, without knowing how a table is loaded.
 | The bank: a CSV file per month | [payments_to_bank](pipelines/deliver/payments_to_bank.sql) |
 | The auditor: Parquet in zip archives | [purchases_to_auditor](pipelines/deliver/purchases_to_auditor.sql) |
 | The authorities: a CSV file per week | [production_to_authorities](pipelines/deliver/production_to_authorities.sql) |
+| CSV, only what changed since the file before | [hired_items_to_base](pipelines/deliver/hired_items_to_base.sql) |
+| Parquet, only the new rows of a view | [alarms_to_maker](pipelines/deliver/alarms_to_maker.sql) |
 | OSDU: log curves and their manifest | [logs_to_osdu](pipelines/deliver/logs_to_osdu.sql) |
 | An archive of what came in | [archive_deliveries](pipelines/deliver/archive_deliveries.sql) |
 
-**When a person has to step in**, see [runbook](runbook): let in a held file, load
+**When a person has to step in**, see [runbook](runbook): see what ran and what failed, let in a held file, load
 files again, take a file out, hold a table to its source, write the checks that a
 table holds what its files hold, try a load without writing, lay a table out
 another way, or start again from the first day.

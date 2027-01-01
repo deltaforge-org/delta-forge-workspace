@@ -183,11 +183,13 @@ def work_orders(day):
 
 
 def hire_changes(day):
-    """Every change that has come up to a day, in the order they happened."""
+    """Every change that has come up to a day, in the order they happened, each
+    with when the register told us: at 18:00 of the day in the name of its file."""
     changes = []
-    for contents in versions(day, "operations/hire", r"\.csv$").values():
+    for name, contents in versions(day, "operations/hire", r"\.csv$").items():
+        told = moment(dt.datetime.strptime(name[-12:-4], "%Y%m%d").isoformat() + "+00:00") + dt.timedelta(hours=18)
         for line in csv.DictReader(io.StringIO(contents[-1].decode("utf-8"))):
-            changes.append(line | {"changed_at": moment(line["changed_at"])})
+            changes.append(line | {"changed_at": moment(line["changed_at"]), "told_at": told})
     return sorted(changes, key=lambda change: change["changed_at"])
 
 
@@ -215,10 +217,14 @@ def hired_items(day):
 
 
 def hired_items_history(day):
+    return history_of(hire_changes(day))
+
+
+def history_of(changes):
     """A row for as long as nothing changed of an item, with the time it began
     and the time it ended, none for the row that still holds."""
     kept, current = [], {}
-    for change in hire_changes(day):
+    for change in changes:
         number, at = change["item_no"], said(change["changed_at"])
         known = current.get(number)
         now = None if change["op"] == "D" else hired_as(change)
@@ -230,6 +236,95 @@ def hired_items_history(day):
             current[number] = {"item_no": number, **now, "began_at": at, "ended_at": None, "is_current": 1}
             kept.append(current[number])
     return kept
+
+
+def hired_items_known(day):
+    """The history as it was known each time the register told us something: a
+    row is known from the first time it is in that history until the first time
+    it no longer is."""
+    changes = hire_changes(day)
+    kept, known = [], []
+    for told in sorted({change["told_at"] for change in changes}):
+        now = history_of([change for change in changes if change["told_at"] <= told])
+        for row in known:
+            if row["says"] not in now:
+                row["until"] = told
+                kept.append(row)
+        known = [row for row in known if row["says"] in now]
+        says = [row["says"] for row in known]
+        known += [{"says": row, "since": told, "until": None} for row in now if row not in says]
+    return [
+        {
+            **row["says"],
+            "is_current": row["says"]["is_current"] if row["until"] is None else 0,
+            "known_since": said(row["since"]),
+            "known_until": said(row["until"]),
+        }
+        for row in kept + known
+    ]
+
+
+# --------------------------------------------------------------------------
+# Work permits
+# --------------------------------------------------------------------------
+
+
+def permit_changes(day):
+    """Every change of our own platform's permits up to a day, in the order they
+    happened, with only what it says. A file of the other platform is none of
+    ours, whatever is in it."""
+    changes = []
+    for contents in versions(day, "operations/permits", r"\.csv$").values():
+        lines = list(csv.DictReader(io.StringIO(contents[-1].decode("utf-8"))))
+        if any(line["platform"] != "Isbre A" for line in lines):
+            continue
+        for line in lines:
+            says = {name: value for name, value in line.items() if value and name != "platform"}
+            says["changed_at"] = moment(says["changed_at"])
+            for name in ("valid_from", "valid_to"):
+                if name in says:
+                    says[name] = moment(says[name])
+            if "people" in says:
+                says["people"] = int(says["people"])
+            changes.append(says)
+    return sorted(changes, key=lambda change: change["changed_at"])
+
+
+def ends_before_it_begins(change):
+    return "valid_from" in change and "valid_to" in change and change["valid_to"] <= change["valid_from"]
+
+
+PERMIT = ["permit_no", "area", "job", "people", "valid_from", "valid_to", "status", "changed_at"]
+
+
+def permit(known, is_gone):
+    row = {name: known.get(name) for name in PERMIT}
+    return row | {"changed_at": said(row["changed_at"]), "is_gone": is_gone}
+
+
+def work_permits(day):
+    """Each permit with all that its changes said of it. The row that says the
+    register was emptied ends every permit there is, and one that comes after
+    it begins anew."""
+    known, gone = {}, set()
+    for change in permit_changes(day):
+        if change["op"] == "T":
+            for number, row in known.items():
+                if number not in gone:
+                    row["changed_at"] = change["changed_at"]
+            gone = set(known)
+        elif not ends_before_it_begins(change):
+            number = change["permit_no"]
+            before = {} if number in gone else known.get(number, {})
+            gone.discard(number)
+            known[number] = before | change
+    return [permit(row, number in gone) for number, row in known.items()]
+
+
+def work_permits_dropped(day):
+    """The changes that were left out, as they came."""
+    rows = [permit(change, False) for change in permit_changes(day) if ends_before_it_begins(change)]
+    return [{name: row[name] for name in PERMIT} | {"dropped_by": "ends_after_it_begins"} for row in rows]
 
 
 # --------------------------------------------------------------------------
@@ -401,6 +496,8 @@ TYPES = {
     "changed_at": "TIMESTAMP",
     "began_at": "TIMESTAMP",
     "ended_at": "TIMESTAMP",
+    "known_since": "TIMESTAMP",
+    "known_until": "TIMESTAMP",
     "value": "DOUBLE",
     "reading": "DECIMAL(10,2)",
     "alarm_limit": "DECIMAL(10,2)",
@@ -432,6 +529,20 @@ TABLES = [
             "is_current": "df_is_current",
         },
     ),
+    (
+        "nordhavet.gold.hired_items_known",
+        hired_items_known,
+        "",
+        {
+            "began_at": "df_valid_from",
+            "ended_at": "CASE WHEN year(df_valid_to) < 9999 THEN df_valid_to END",
+            "is_current": "df_is_current",
+            "known_since": "known_from",
+            "known_until": "CASE WHEN year(known_to) < 9999 THEN known_to END",
+        },
+    ),
+    ("nordhavet.silver.work_permits", work_permits, "", {"is_gone": "df_deleted_at IS NOT NULL"}),
+    ("nordhavet.silver.work_permits_dropped", work_permits_dropped, "", {"dropped_by": "df_dropped_by"}),
     ("nordhavet.silver.spare_parts", spare_parts, "", {"is_gone": "df_deleted_at IS NOT NULL"}),
     ("nordhavet.bronze.production_volumes", production_volumes, "", {}),
     ("nordhavet.gold.fact_production", fact_production, "", {}),

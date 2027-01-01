@@ -1,5 +1,5 @@
 """What the platform Isbre A sends: sensor readings, alarms, the equipment
-register, work orders, changes of what is hired, the lists of its store room,
+register, work orders, changes of what is hired, work permits, the lists of its store room,
 production volumes and vibration of its pumps."""
 
 import datetime as dt
@@ -320,6 +320,63 @@ def hire():
 
 
 # --------------------------------------------------------------------------
+# Work permits: CSV, only the values that changed, and a register that is emptied
+# --------------------------------------------------------------------------
+
+
+def permits():
+    def changes(day, *rows, platform="Isbre A", name=""):
+        lines = ["op,permit_no,platform,area,job,people,valid_from,valid_to,status,changed_at"]
+        for op, number, area, job, people, start, end, status, changed in rows:
+            lines.append(",".join([op, number, platform, area, job, people, start, end, status, changed]))
+        put(day, f"operations/permits/permits_{day:%Y%m%d}{name}.csv", "\n".join(lines) + "\n")
+
+    def status(number, said, changed, people=""):
+        """A change of a permit's status, which has nothing else in it."""
+        return ["U", number, "", "", people, "", "", said, changed]
+
+    changes(
+        FRIDAY,
+        ["I", "PTW-1041", "Process", "Change the filter of the lube oil skid", "2", "2026-03-27T06:00:00Z", "2026-03-27T18:00:00Z", "APPROVED", "2026-03-26T15:00:00Z"],
+        ["I", "PTW-1042", "Drill floor", "Weld a bracket on the pipe rack", "3", "2026-03-27T07:00:00Z", "2026-03-27T15:00:00Z", "APPROVED", "2026-03-26T16:10:00Z"],
+        status("PTW-1042", "ACTIVE", "2026-03-27T07:05:00Z"),
+        # More people than a team should be.
+        ["I", "PTW-1043", "Deck", "Lift the welding container to deck 3", "14", "2026-03-30T08:00:00Z", "2026-03-30T12:00:00Z", "REQUESTED", "2026-03-27T09:00:00Z"],
+        # Somebody wrote the 29th for the 30th, so it ends before it begins.
+        ["I", "PTW-1044", "Boat landing", "Paint the ladder", "2", "2026-03-30T07:00:00Z", "2026-03-29T15:00:00Z", "REQUESTED", "2026-03-27T10:30:00Z"],
+    )
+    changes(
+        MONDAY,
+        status("PTW-1042", "CLOSED", "2026-03-27T14:50:00Z"),
+        status("PTW-1041", "CLOSED", "2026-03-27T17:40:00Z"),
+        ["U", "PTW-1044", "Boat landing", "Paint the ladder", "2", "2026-03-30T07:00:00Z", "2026-03-30T15:00:00Z", "APPROVED", "2026-03-30T06:30:00Z"],
+        status("PTW-1043", "ACTIVE", "2026-03-30T08:02:00Z"),
+        ["I", "PTW-1045", "Process", "Change the seal of pump B", "3", "2026-03-31T06:00:00Z", "2026-04-01T18:00:00Z", "APPROVED", "2026-03-30T13:00:00Z"],
+    )
+    changes(
+        TUESDAY,
+        status("PTW-1043", "CLOSED", "2026-03-30T11:45:00Z"),
+        status("PTW-1044", "CLOSED", "2026-03-30T14:30:00Z"),
+        status("PTW-1045", "ACTIVE", "2026-03-31T06:20:00Z", people="4"),
+    )
+    # The other platform's file, sent to us by mistake.
+    changes(
+        TUESDAY,
+        ["I", "PTW-1046", "Process", "Leak test of a gas line", "2", "2026-03-31T07:00:00Z", "2026-03-31T17:00:00Z", "ACTIVE", "2026-03-31T07:02:00Z"],
+        platform="Isbre B",
+        name="_b",
+    )
+    # The quarter ended at midnight in Bergen. The register is emptied, and what
+    # is still open is written into the new one.
+    changes(
+        WEDNESDAY,
+        ["T", "", "", "", "", "", "", "", "2026-03-31T22:00:00Z"],
+        ["I", "PTW-1045", "Process", "Change the seal of pump B", "4", "2026-03-31T06:00:00Z", "2026-04-01T18:00:00Z", "ACTIVE", "2026-03-31T22:01:00Z"],
+        ["I", "PTW-2001", "Deck", "Move the cable reel", "2", "2026-04-01T08:00:00Z", "2026-04-01T10:00:00Z", "APPROVED", "2026-04-01T05:50:00Z"],
+    )
+
+
+# --------------------------------------------------------------------------
 # The store room: CSV, every part there is, counted every evening
 # --------------------------------------------------------------------------
 
@@ -467,6 +524,7 @@ def write():
     equipment()
     work_orders()
     hire()
+    permits()
     stores()
     volumes()
     vibration()

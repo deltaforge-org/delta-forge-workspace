@@ -10,7 +10,7 @@
 
 PIPELINE collect_deliveries
   DESCRIPTION 'Takes over the files partners and source systems have put out'
-  SCHEDULE 'nordhavet_evening'
+  SCHEDULE 'nordhavet_evening', 'permits_arrive'
   BATCH 'nordhavet_daily'
   TAGS 'collect', 'files'
   LIFECYCLE DEVELOPMENT;
