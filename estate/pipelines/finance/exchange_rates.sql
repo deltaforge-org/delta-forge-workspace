@@ -1,9 +1,11 @@
 -- What comes in:  the exchange rates of Norges Bank, from its open API
 -- What it makes:  nordhavet.silver.exchange_rates, a row per currency and day
 --
--- INVOKE asks the bank and lands the answer as it came, under nh_files. The
--- flow then reads the pages that have landed since its last run. If the table
--- is ever to be built in another way, the answers are still there.
+-- The flow asks the bank, keeps the answer as it came, under nh_files, and loads
+-- the pages that are new since its last run. If the bank does not answer, the run
+-- fails and the table stays as it was. If the table is ever to be worked out in
+-- another way, the answers are still there:
+-- runbook/load_the_rates_again.sql takes them without asking the bank.
 --
 -- Look at unit_mult. The bank gives the Danish krone per 100 (unit_mult 2) and
 -- the others per 1 (unit_mult 0). nok_per_unit has that worked out, so nobody
@@ -18,8 +20,6 @@ PIPELINE exchange_rates
   BATCH 'nordhavet_daily'
   TAGS 'finance', 'silver', 'api'
   LIFECYCLE DEVELOPMENT;
-
-INVOKE API ENDPOINT nh_files.norges_bank.exchange_rates;
 
 FLOW exchange_rates
   TYPE api

@@ -144,7 +144,7 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | Reservoir simulation (ECLIPSE) | [forecasts](pipelines/reservoir/forecasts.sql) |
 | A map with areas (shapefile, zipped) | [licences](pipelines/licences/licences.sql) |
 | Ground investigations (AGS4) | [ground](pipelines/ground/ground.sql) |
-| An API | [exchange_rates](pipelines/finance/exchange_rates.sql) |
+| An API, which the flow asks itself | [exchange_rates](pipelines/finance/exchange_rates.sql) |
 | CSV on an SFTP server | [water_samples](sftp/water_samples.sql), which needs a server of yours and is not in the daily batch |
 | A database | [stock_moves](database/stock_moves.sql), which needs a PostgreSQL of yours and is not in the daily batch |
 | A table, a view | [fact_purchases](pipelines/purchasing/fact_purchases.sql), [vibration_hourly](pipelines/operations/vibration_hourly.sql), [event_log](pipelines/operations/event_log.sql) |
@@ -226,9 +226,10 @@ engineer can read it, and change it, without knowing how a table is loaded.
 | An archive of what came in | [archive_deliveries](pipelines/deliver/archive_deliveries.sql) |
 
 **When a person has to step in**, see [runbook](runbook): see what ran and what failed, let in a held file, load
-files again, take a file out, hold a table to its source, write the checks that a
-table holds what its files hold, try a load without writing, lay a table out
-another way, or start again from the first day.
+files again, build a table anew from the answers an API has given, take a file out,
+hold a table to its source, write the checks that a table holds what its files hold,
+try a load without writing, lay a table out another way, or start again from the
+first day.
 
 ## What is in each folder
 
