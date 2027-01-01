@@ -6,6 +6,12 @@
 -- 'hive' reads it there, and FROM leaves out the days before the logger was in
 -- use.
 --
+-- After some months people ask for the hours (vibration_hourly.sql) and no longer
+-- for every reading. Then a person empties this table with DELETE FROM. A flow
+-- fills a table again that something else has emptied, from every file it held.
+-- WHEN_EMPTIED = 'keep' says that it was meant: only the days that come after are
+-- loaded.
+--
 -- What to look for, day by day:
 --   27 March  six days are delivered, and the four from 23 March on are loaded
 --   31 March  new software in the logger sends the level as DOUBLE, where it was
@@ -28,5 +34,6 @@ FLOW vibration
     RECURSIVE     = true,
     FILE_DATE     = 'hive',
     FROM          = '2026-03-23',
-    TYPE_WIDENING = false
+    TYPE_WIDENING = false,
+    WHEN_EMPTIED  = 'keep'
   );

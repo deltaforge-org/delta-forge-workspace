@@ -210,6 +210,7 @@ engineer can read it, and change it, without knowing how a table is loaded.
 | A list that comes after a newer one | [spare_parts](pipelines/operations/spare_parts.sql) |
 | A file that breaks a rule of the business | [well_logs](pipelines/wells/well_logs.sql), [ground](pipelines/ground/ground.sql) |
 | A row that cannot be right | [work_permits](pipelines/operations/work_permits.sql) leaves it out and keeps it aside, and holds a file of another platform |
+| A table that somebody emptied | It is filled again by the next run. [vibration](pipelines/operations/vibration.sql) and [verdict_log](pipelines/purchasing/verdict_log.sql) stay empty and take only what is new |
 | Two files that are right by themselves and do not agree | [log_check](pipelines/wells/log_check.sql), [line_check](pipelines/seismic/line_check.sql) |
 | Personal data that must not be loaded | [crew](pipelines/people/crew.sql), [health_certificates](pipelines/people/health_certificates.sql), [lab_results](pipelines/people/lab_results.sql), and whole rows in [trips](pipelines/people/trips.sql) |
 

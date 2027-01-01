@@ -27,6 +27,7 @@ FLOW vibration
     FILE_DATE     = 'hive',
     FROM          = '2026-03-23',
     TYPE_WIDENING = false,
+    WHEN_EMPTIED  = 'keep',
     CHANGE_LAYOUT = true
   );
 
