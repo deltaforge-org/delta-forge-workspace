@@ -428,6 +428,34 @@ SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT
 UNION ALL
 SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
 
+-- nordhavet.bronze.tank_levels
+FLOW expected_tank_levels
+  TYPE csv
+  SOURCE nh_files PATH 'expected'
+  INTO nordhavet.expected.tank_levels
+  COLUMNS (
+    day DATE,
+    tank STRING,
+    measured_at TIMESTAMP,
+    level_m DECIMAL(6,3),
+    temperature_c DECIMAL(4,1)
+  )
+  WITH (FILE_PATTERN = 'tank_levels.csv');
+
+ASSERT ERROR ROW_COUNT = 0
+WITH must_have AS (
+  SELECT tank, measured_at, level_m, temperature_c
+  FROM nordhavet.expected.tank_levels
+  WHERE day = $day
+),
+has AS (
+  SELECT tank, measured_at, level_m, temperature_c
+  FROM nordhavet.bronze.tank_levels
+)
+SELECT 'missing' AS problem, m.* FROM (SELECT * FROM must_have EXCEPT ALL SELECT * FROM has) m
+UNION ALL
+SELECT 'too many' AS problem, h.* FROM (SELECT * FROM has EXCEPT ALL SELECT * FROM must_have) h;
+
 -- nordhavet.gold.event_log
 FLOW expected_event_log
   TYPE csv

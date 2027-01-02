@@ -417,6 +417,24 @@ def vibration_hourly(day):
     ]
 
 
+def tank_levels(day):
+    """What each gauge has measured, as its file says it last. The tank is the
+    name of the file's folder."""
+    rows = []
+    for name, contents in versions(day, "operations/tanks", r"levels_\d+\.csv$").items():
+        tank = name.split("/")[0].split("=")[1]
+        for line in csv.DictReader(io.StringIO(contents[-1].decode("utf-8"))):
+            rows.append(
+                {
+                    "tank": tank,
+                    "measured_at": said(moment(line["measured_at"])),
+                    "level_m": money(line["level_m"], "0.001"),
+                    "temperature_c": money(line["temperature_c"], "0.1"),
+                }
+            )
+    return rows
+
+
 def pump_health(day):
     """A day's rows are those of the run that loaded it: later alarms and work
     orders do not change them."""
@@ -511,6 +529,9 @@ TYPES = {
     "rms_max": "DECIMAL(9,3)",
     "rms_usual": "DECIMAL(9,2)",
     "bearing_max_c": "DECIMAL(9,2)",
+    "measured_at": "TIMESTAMP",
+    "level_m": "DECIMAL(6,3)",
+    "temperature_c": "DECIMAL(4,1)",
 }
 
 TABLES = [
@@ -547,6 +568,7 @@ TABLES = [
     ("nordhavet.bronze.production_volumes", production_volumes, "", {}),
     ("nordhavet.gold.fact_production", fact_production, "", {}),
     ("nordhavet.silver.vibration_hourly", vibration_hourly, "", {}),
+    ("nordhavet.bronze.tank_levels", tank_levels, "", {}),
     ("nordhavet.gold.event_log", event_log, "", {}),
     ("nordhavet.gold.pump_health", pump_health, "", {}),
 ]

@@ -59,6 +59,7 @@ DROP DELTA TABLE IF EXISTS nordhavet.bronze.shot_points_metadata WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.stock_lists WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.surveys WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.surveys_metadata WITH FILES;
+DROP DELTA TABLE IF EXISTS nordhavet.bronze.tank_levels WITH FILES;
 DROP DELTA TABLE IF EXISTS nordhavet.bronze.vibration WITH FILES;
 
 DROP DELTA TABLE IF EXISTS nordhavet.silver.courses WITH FILES;

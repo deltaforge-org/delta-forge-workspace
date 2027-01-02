@@ -1,6 +1,6 @@
 """What the platform Isbre A sends: sensor readings, alarms, the equipment
 register, work orders, changes of what is hired, work permits, the lists of its store room,
-production volumes and vibration of its pumps."""
+production volumes, vibration of its pumps and the levels of its tanks."""
 
 import datetime as dt
 import io
@@ -518,6 +518,36 @@ def vibration():
     write(WEDNESDAY, TUESDAY, pa.float64())
 
 
+# --------------------------------------------------------------------------
+# Tank levels: CSV, a folder for each tank, whose files do not say which it is
+# --------------------------------------------------------------------------
+
+
+def tanks():
+    # tank: when it was taken in use, its level then in millimetres, and how many
+    # it rises in six hours
+    gauges = {"TK-01": (FRIDAY, 9120, 85), "TK-02": (FRIDAY, 14350, -60), "TK-03": (MONDAY, 300, 240)}
+
+    def levels(day, tank, of, wrong=0):
+        since, start, rise = gauges[tank]
+        lines = ["measured_at,level_m,temperature_c"]
+        for quarter in range(4):
+            steps = (of - since).days * 4 + quarter
+            level = Decimal(start + rise * steps + wrong) / 1000
+            heat = Decimal(412 - steps % 3) / 10
+            lines.append(f"{of}T{quarter * 6:02}:00:00Z,{level:.3f},{heat:.1f}")
+        put(day, f"operations/tanks/tank={tank}/levels_{of:%Y%m%d}.csv", "\n".join(lines) + "\n")
+
+    for day in DAYS:
+        for of in days_since(day):
+            for tank, (since, _, _) in gauges.items():
+                if of >= since:
+                    # On Monday the gauge of TK-02 stood half a metre too high.
+                    levels(day, tank, of, wrong=500 if (tank, of) == ("TK-02", MONDAY) else 0)
+    # Tuesday: it has been set right, and Monday's file comes again.
+    levels(TUESDAY, "TK-02", MONDAY)
+
+
 def write():
     readings()
     alarms()
@@ -528,3 +558,4 @@ def write():
     stores()
     volumes()
     vibration()
+    tanks()

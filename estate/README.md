@@ -39,8 +39,8 @@ makes, and what to look for day by day.
 
 You need a DeltaForge installation you can sign in to, and its command line. The
 version has to be newer than 1.8.0, which has no `TYPE sql`, no `TYPE calendar`,
-no `DELETE_WHEN`, `TRUNCATE_WHEN` or `IGNORE_NULLS`, no `DATASETS`, `REFRESH` or
-`SOURCE_CHANGES`, and no
+no `DELETE_WHEN`, `TRUNCATE_WHEN` or `IGNORE_NULLS`, no `DATASETS`, `REFRESH`,
+`SOURCE_CHANGES` or `FOLDER_COLUMNS`, and no
 `PARTITIONED BY`, `CLUSTER BY`, `COMMENT`, `NOT NULL`, `TBLPROPERTIES` or
 `CONSTRAINT` in a flow.
 
@@ -108,8 +108,8 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | Day | What happens | Where |
 | --- | --- | --- |
 | Fri 27 March | Everything is loaded for the first time. A well log gives the wrong height for its rig and is held | all, `wells/well_logs` |
-| Mon 30 March | A quantity reads `1O`, with the letter O: the order file is held. The equipment register is cut in the middle of a value: held. A sensor's test bench writes to the wrong folder and is left out. An invoice is sent twice and counted once. Pump B begins to shake. A hired lift goes back to its owner. A spare part comes aboard and is used before Monday. A work permit that ended before it began comes right | `purchasing/orders`, `operations/equipment`, `operations/sensor_readings`, `purchasing/supplier_invoices`, `operations/pump_health`, `operations/hired_items`, `operations/spare_parts`, `operations/work_permits` |
-| Tue 31 March | The order file comes corrected and is loaded. Two sources have a new column, and their tables get it. A supplier is gone and a new one comes. A file of readings and one of invoices are cut: held. A log comes of a well nobody has registered: held. A scanner that had no network sends what it read on Saturday, after Monday's changes. Sunday's list of the store room turns up after Monday's. Another platform's work permits lie among ours: held | `purchasing/orders`, `operations/alarms`, `purchasing/suppliers`, `operations/sensor_readings`, `wells/well_logs`, `operations/hired_items`, `operations/spare_parts`, `operations/work_permits` |
+| Mon 30 March | A quantity reads `1O`, with the letter O: the order file is held. The equipment register is cut in the middle of a value: held. A sensor's test bench writes to the wrong folder and is left out. An invoice is sent twice and counted once. Pump B begins to shake. A hired lift goes back to its owner. A spare part comes aboard and is used before Monday. A work permit that ended before it began comes right. A third storage tank is taken in use | `purchasing/orders`, `operations/equipment`, `operations/sensor_readings`, `purchasing/supplier_invoices`, `operations/pump_health`, `operations/hired_items`, `operations/spare_parts`, `operations/work_permits`, `operations/tank_levels` |
+| Tue 31 March | The order file comes corrected and is loaded. Two sources have a new column, and their tables get it. A supplier is gone and a new one comes. A file of readings and one of invoices are cut: held. A log comes of a well nobody has registered: held. A scanner that had no network sends what it read on Saturday, after Monday's changes. Sunday's list of the store room turns up after Monday's. Another platform's work permits lie among ours: held. The gauge of a tank stood wrong on Monday, and its file comes again | `purchasing/orders`, `operations/alarms`, `purchasing/suppliers`, `operations/sensor_readings`, `wells/well_logs`, `operations/hired_items`, `operations/spare_parts`, `operations/work_permits`, `operations/tank_levels` |
 | Wed 1 April | The cut files come whole. An old order file is corrected: one price changes and one line goes, and nothing else is touched. The supplier register is cut to a third, and nobody is taken out for it. New prices apply. The allocation system sends a column nobody told us of: held, since those numbers go to the authorities. The quarter is over, and the register of work permits begins anew | `purchasing/fact_purchases`, `purchasing/suppliers`, `purchasing/price_agreements`, `operations/production_volumes`, `operations/work_permits` |
 
 **In the ground**
@@ -175,6 +175,7 @@ Take them in order: 27, 30 and 31 March and 1 April 2026.
 | Number keys that facts and dimensions share | [suppliers](pipelines/purchasing/suppliers.sql), [fact_purchases](pipelines/purchasing/fact_purchases.sql) |
 | Two sources in one table | [trips](pipelines/people/trips.sql), [event_log](pipelines/operations/event_log.sql) |
 | One source in several tables | [recordings](pipelines/wells/recordings.sql), [ground](pipelines/ground/ground.sql) |
+| A column that only the folder of a file gives | [tank_levels](pipelines/operations/tank_levels.sql) |
 | Rows that stay when their source has been replaced | [oil_in_place](pipelines/reservoir/oil_in_place.sql) |
 | A large table with a part for each day | [sensor_readings](pipelines/operations/sensor_readings.sql) |
 | A large table that is asked about one thing at a time | [event_log](pipelines/operations/event_log.sql) |
